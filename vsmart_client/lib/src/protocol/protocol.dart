@@ -16,7 +16,12 @@ import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
 import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
     as _iaic;
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
+import 'package:vsmart_client/src/protocol/devices/device.dart' as _i3po2aq3;
+import 'auth/user.dart' as _ihzw26wp;
+import 'devices/device.dart' as _i6nwc3y0;
 import 'greetings/greeting.dart' as _izw8z7ou;
+export 'auth/user.dart';
+export 'devices/device.dart';
 export 'greetings/greeting.dart';
 export 'client.dart';
 
@@ -33,14 +38,24 @@ class Protocol extends _isc.SerializationManager
       _isc.ProtocolDeserialization.cached(
         this,
         types: const [
+          _isc.getType<_ihzw26wp.User>,
+          _isc.getType<_i6nwc3y0.Device>,
           _isc.getType<_izw8z7ou.Greeting>,
+          _isc.getType<_ihzw26wp.User?>,
+          _isc.getType<_i6nwc3y0.Device?>,
           _isc.getType<_izw8z7ou.Greeting?>,
+          _isc.getType<({_i3po2aq3.Device device, String pairingSecret})>,
+          _isc.getType<List<_i3po2aq3.Device>>,
         ],
         modules: const [
           _iaic.Protocol.new,
           _iacc.Protocol.new,
         ],
-        classNames: const ['Greeting'],
+        classNames: const [
+          'User',
+          'Device',
+          'Greeting',
+        ],
       );
 
   static String? getClassNameFromObjectJson(dynamic data) =>
@@ -67,11 +82,39 @@ class Protocol extends _isc.SerializationManager
       }
     }
 
+    if (t == _ihzw26wp.User) {
+      return _ihzw26wp.User.fromJson(data) as T;
+    }
+    if (t == _i6nwc3y0.Device) {
+      return _i6nwc3y0.Device.fromJson(data) as T;
+    }
     if (t == _izw8z7ou.Greeting) {
       return _izw8z7ou.Greeting.fromJson(data) as T;
     }
+    if (t == _isc.getType<_ihzw26wp.User?>()) {
+      return (data != null ? _ihzw26wp.User.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_i6nwc3y0.Device?>()) {
+      return (data != null ? _i6nwc3y0.Device.fromJson(data) : null) as T;
+    }
     if (t == _isc.getType<_izw8z7ou.Greeting?>()) {
       return (data != null ? _izw8z7ou.Greeting.fromJson(data) : null) as T;
+    }
+    if (t ==
+        _isc.getType<({_i3po2aq3.Device device, String pairingSecret})>()) {
+      return (
+            device: deserialize<_i3po2aq3.Device>(
+              ((data as Map)['n'] as Map)['device'],
+            ),
+            pairingSecret: deserialize<String>(data['n']['pairingSecret']),
+          )
+          as T;
+    }
+    if (t == List<_i3po2aq3.Device>) {
+      return (data as List)
+              .map((e) => deserialize<_i3po2aq3.Device>(e))
+              .toList()
+          as T;
     }
     final modules = deserializationMetadata.modulesForDeserialization(
       t,
@@ -88,6 +131,8 @@ class Protocol extends _isc.SerializationManager
 
   static String? getClassNameForType(Type type) {
     return switch (type) {
+      _ihzw26wp.User => 'User',
+      _i6nwc3y0.Device => 'Device',
       _izw8z7ou.Greeting => 'Greeting',
       _ => null,
     };
@@ -103,6 +148,10 @@ class Protocol extends _isc.SerializationManager
     }
 
     switch (data) {
+      case _ihzw26wp.User():
+        return 'User';
+      case _i6nwc3y0.Device():
+        return 'Device';
       case _izw8z7ou.Greeting():
         return 'Greeting';
     }
@@ -126,6 +175,12 @@ class Protocol extends _isc.SerializationManager
     var dataClassName = data['className'];
     if (dataClassName is! String) {
       return super.deserializeByClassName(data);
+    }
+    if (dataClassName == 'User') {
+      return deserialize<_ihzw26wp.User>(data['data']);
+    }
+    if (dataClassName == 'Device') {
+      return deserialize<_i6nwc3y0.Device>(data['data']);
     }
     if (dataClassName == 'Greeting') {
       return deserialize<_izw8z7ou.Greeting>(data['data']);
@@ -162,6 +217,14 @@ class Protocol extends _isc.SerializationManager
     if (record == null) {
       return null;
     }
+    if (record is ({_i3po2aq3.Device device, String pairingSecret})) {
+      return {
+        "n": {
+          "device": record.device.toJson(),
+          "pairingSecret": record.pairingSecret,
+        },
+      };
+    }
     try {
       return _iaic.Protocol().mapRecordToJson(record);
     } catch (_) {}
@@ -169,5 +232,57 @@ class Protocol extends _isc.SerializationManager
       return _iacc.Protocol().mapRecordToJson(record);
     } catch (_) {}
     throw Exception('Unsupported record type ${record.runtimeType}');
+  }
+
+  /// Maps container types (like [List], [Map], [Set]) containing
+  /// [Record]s or non-String-keyed [Map]s to their JSON representation.
+  ///
+  /// It should not be called for [SerializableModel] types. These
+  /// handle the "[Record] in container" mapping internally already.
+  ///
+  /// It is only supposed to be called from generated protocol code.
+  ///
+  /// Returns either a `List<dynamic>` (for List, Sets, and Maps with
+  /// non-String keys) or a `Map<String, dynamic>` in case the input was
+  /// a `Map<String, …>`.
+  Object? mapContainerToJson(Object obj) {
+    if (obj is! Iterable && obj is! Map) {
+      throw ArgumentError.value(
+        obj,
+        'obj',
+        'The object to serialize should be of type List, Map, or Set',
+      );
+    }
+
+    dynamic mapIfNeeded(Object? obj) {
+      return switch (obj) {
+        Record record => mapRecordToJson(record),
+        Iterable iterable => mapContainerToJson(iterable),
+        Map map => mapContainerToJson(map),
+        Object? value => value,
+      };
+    }
+
+    switch (obj) {
+      case Map<String, dynamic>():
+        return {
+          for (var entry in obj.entries) entry.key: mapIfNeeded(entry.value),
+        };
+      case Map():
+        return [
+          for (var entry in obj.entries)
+            {
+              'k': mapIfNeeded(entry.key),
+              'v': mapIfNeeded(entry.value),
+            },
+        ];
+
+      case Iterable():
+        return [
+          for (var e in obj) mapIfNeeded(e),
+        ];
+    }
+
+    return obj;
   }
 }

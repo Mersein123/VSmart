@@ -15,8 +15,11 @@ import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
     as _iacs;
 import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
     as _iais;
+import 'package:vsmart_server/src/generated/protocol.dart' as _i07inxcp;
 import '../auth/email_idp_endpoint.dart' as _iuc1hd5t;
 import '../auth/jwt_refresh_endpoint.dart' as _inwq3ztq;
+import '../auth/user_endpoint.dart' as _ilyd3rgd;
+import '../devices/device_endpoint.dart' as _ikyh8f41;
 import '../greetings/greeting_endpoint.dart' as _il624ik7;
 
 class Endpoints extends _is.EndpointDispatch {
@@ -42,6 +45,18 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'jwtRefresh',
+          null,
+        ),
+      'user': _ilyd3rgd.UserEndpoint()
+        ..initialize(
+          server,
+          'user',
+          null,
+        ),
+      'device': _ikyh8f41.DeviceEndpoint()
+        ..initialize(
+          server,
+          'device',
           null,
         ),
       'greeting': _il624ik7.GreetingEndpoint()
@@ -342,6 +357,128 @@ class Endpoints extends _is.EndpointDispatch {
                         session,
                         refreshToken: params['refreshToken'],
                       ),
+        ),
+      },
+    );
+    connectors['user'] = _is.EndpointConnector(
+      name: 'user',
+      endpoint: endpoints['user']!,
+      methodConnectors: {
+        'getMyProfile': _is.MethodConnector(
+          name: 'getMyProfile',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['user'] as _ilyd3rgd.UserEndpoint)
+                  .getMyProfile(session),
+        ),
+        'createProfile': _is.MethodConnector(
+          name: 'createProfile',
+          params: {
+            'displayName': _is.ParameterDescription(
+              name: 'displayName',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'role': _is.ParameterDescription(
+              name: 'role',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['user'] as _ilyd3rgd.UserEndpoint).createProfile(
+                    session,
+                    displayName: params['displayName'],
+                    role: params['role'],
+                  ),
+        ),
+      },
+    );
+    connectors['device'] = _is.EndpointConnector(
+      name: 'device',
+      endpoint: endpoints['device']!,
+      methodConnectors: {
+        'register': _is.MethodConnector(
+          name: 'register',
+          params: {
+            'hardwareId': _is.ParameterDescription(
+              name: 'hardwareId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'displayName': _is.ParameterDescription(
+              name: 'displayName',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['device'] as _ikyh8f41.DeviceEndpoint)
+                  .register(
+                    session,
+                    hardwareId: params['hardwareId'],
+                    displayName: params['displayName'],
+                  )
+                  .then(
+                    (record) => _i07inxcp.Protocol().mapRecordToJson(record),
+                  ),
+        ),
+        'listMine': _is.MethodConnector(
+          name: 'listMine',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['device'] as _ikyh8f41.DeviceEndpoint)
+                  .listMine(session),
+        ),
+        'heartbeat': _is.MethodConnector(
+          name: 'heartbeat',
+          params: {
+            'deviceId': _is.ParameterDescription(
+              name: 'deviceId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'pairingSecret': _is.ParameterDescription(
+              name: 'pairingSecret',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'batteryLevel': _is.ParameterDescription(
+              name: 'batteryLevel',
+              type: _is.getType<int?>(),
+              nullable: true,
+            ),
+            'firmwareVersion': _is.ParameterDescription(
+              name: 'firmwareVersion',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['device'] as _ikyh8f41.DeviceEndpoint).heartbeat(
+                    session,
+                    deviceId: params['deviceId'],
+                    pairingSecret: params['pairingSecret'],
+                    batteryLevel: params['batteryLevel'],
+                    firmwareVersion: params['firmwareVersion'],
+                  ),
         ),
       },
     );

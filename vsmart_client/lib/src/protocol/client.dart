@@ -17,6 +17,8 @@ import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
 import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
     as _iaic;
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
+import 'package:vsmart_client/src/protocol/auth/user.dart' as _iqy2wbek;
+import 'package:vsmart_client/src/protocol/devices/device.dart' as _i3po2aq3;
 import 'package:vsmart_client/src/protocol/greetings/greeting.dart'
     as _i9jv0667;
 import 'protocol.dart' as _il2as5qe;
@@ -347,6 +349,83 @@ class EndpointJwtRefresh extends _iacc.EndpointRefreshJwtTokens {
       );
 }
 
+/// {@category Endpoint}
+class EndpointUser extends _isc.EndpointRef {
+  EndpointUser(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'user';
+
+  _ida.Future<_iqy2wbek.User?> getMyProfile() =>
+      caller.callServerEndpoint<_iqy2wbek.User?>(
+        'user',
+        'getMyProfile',
+        {},
+      );
+
+  _ida.Future<_iqy2wbek.User> createProfile({
+    required String displayName,
+    required String role,
+  }) => caller.callServerEndpoint<_iqy2wbek.User>(
+    'user',
+    'createProfile',
+    {
+      'displayName': displayName,
+      'role': role,
+    },
+  );
+}
+
+/// {@category Endpoint}
+class EndpointDevice extends _isc.EndpointRef {
+  EndpointDevice(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'device';
+
+  /// Enregistre un nouveau boîtier pour l'utilisateur connecté.
+  /// Retourne le device créé et le secret d'appairage EN CLAIR
+  /// (à transmettre une seule fois au boîtier via BLE).
+  _ida.Future<({_i3po2aq3.Device device, String pairingSecret})> register({
+    required String hardwareId,
+    required String displayName,
+  }) => caller
+      .callServerEndpoint<({_i3po2aq3.Device device, String pairingSecret})>(
+        'device',
+        'register',
+        {
+          'hardwareId': hardwareId,
+          'displayName': displayName,
+        },
+      );
+
+  /// Liste les boîtiers de l'utilisateur connecté.
+  _ida.Future<List<_i3po2aq3.Device>> listMine() =>
+      caller.callServerEndpoint<List<_i3po2aq3.Device>>(
+        'device',
+        'listMine',
+        {},
+      );
+
+  /// Met à jour l'état d'un boîtier (heartbeat, batterie, firmware).
+  /// Appelé par le serveur IoT ou par le boîtier lui-même.
+  _ida.Future<void> heartbeat({
+    required int deviceId,
+    required String pairingSecret,
+    int? batteryLevel,
+    String? firmwareVersion,
+  }) => caller.callServerEndpoint<void>(
+    'device',
+    'heartbeat',
+    {
+      'deviceId': deviceId,
+      'pairingSecret': pairingSecret,
+      'batteryLevel': batteryLevel,
+      'firmwareVersion': firmwareVersion,
+    },
+  );
+}
+
 /// This is an example endpoint that returns a greeting message through
 /// its [hello] method.
 /// {@category Endpoint}
@@ -367,11 +446,11 @@ class EndpointGreeting extends _isc.EndpointRef {
 
 class Modules {
   Modules(Client client) {
-    serverpod_auth_idp = _iaic.Caller(client);
+    auth = _iaic.Caller(client);
     serverpod_auth_core = _iacc.Caller(client);
   }
 
-  late final _iaic.Caller serverpod_auth_idp;
+  late final _iaic.Caller auth;
 
   late final _iacc.Caller serverpod_auth_core;
 }
@@ -405,6 +484,8 @@ class Client extends _isc.ServerpodClientShared {
        ) {
     emailIdp = EndpointEmailIdp(this);
     jwtRefresh = EndpointJwtRefresh(this);
+    user = EndpointUser(this);
+    device = EndpointDevice(this);
     greeting = EndpointGreeting(this);
     modules = Modules(this);
   }
@@ -412,6 +493,10 @@ class Client extends _isc.ServerpodClientShared {
   late final EndpointEmailIdp emailIdp;
 
   late final EndpointJwtRefresh jwtRefresh;
+
+  late final EndpointUser user;
+
+  late final EndpointDevice device;
 
   late final EndpointGreeting greeting;
 
@@ -421,12 +506,14 @@ class Client extends _isc.ServerpodClientShared {
   Map<String, _isc.EndpointRef> get endpointRefLookup => {
     'emailIdp': emailIdp,
     'jwtRefresh': jwtRefresh,
+    'user': user,
+    'device': device,
     'greeting': greeting,
   };
 
   @override
   Map<String, _isc.ModuleEndpointCaller> get moduleLookup => {
-    'serverpod_auth_idp': modules.serverpod_auth_idp,
+    'auth': modules.auth,
     'serverpod_auth_core': modules.serverpod_auth_core,
   };
 }
