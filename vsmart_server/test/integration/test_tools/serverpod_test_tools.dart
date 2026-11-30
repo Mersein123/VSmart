@@ -25,6 +25,10 @@ import 'package:vsmart_server/src/generated/devices/device.dart' as _iaw55c2m;
 import 'package:vsmart_server/src/generated/greetings/greeting.dart'
     as _i6bchpl4;
 import 'package:vsmart_server/src/generated/protocol.dart' as _i07inxcp;
+import 'package:vsmart_server/src/generated/tutors/tutor_invitation.dart'
+    as _i64xffof;
+import 'package:vsmart_server/src/generated/tutors/tutor_relation.dart'
+    as _i7h60t8k;
 import 'package:vsmart_server/src/generated/protocol.dart';
 import 'package:vsmart_server/src/generated/endpoints.dart';
 export 'package:serverpod_test/serverpod_test_public_exports.dart';
@@ -167,6 +171,8 @@ class TestEndpoints {
   late final _DeviceEndpoint device;
 
   late final _GreetingEndpoint greeting;
+
+  late final _TutorEndpoint tutor;
 }
 
 class _InternalTestEndpoints extends TestEndpoints
@@ -193,6 +199,10 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     greeting = _GreetingEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    tutor = _TutorEndpoint(
       endpoints,
       serializationManager,
     );
@@ -883,6 +893,198 @@ class _GreetingEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<_i6bchpl4.Greeting>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
+class _TutorEndpoint {
+  _TutorEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<({_i64xffof.TutorInvitation invitation, String invitationToken})>
+  createInvitation(
+    _ist.TestSessionBuilder sessionBuilder, {
+    required int inviteeId,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'tutor',
+            method: 'createInvitation',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'tutor',
+          methodName: 'createInvitation',
+          parameters: _ist.testObjectToJson({'inviteeId': inviteeId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue = await _localCallContext.method
+            .call(
+              _localUniqueSession,
+              _localCallContext.arguments,
+            )
+            .then(
+              (record) =>
+                  _i07inxcp.Protocol().deserialize<
+                    ({
+                      _i64xffof.TutorInvitation invitation,
+                      String invitationToken,
+                    })
+                  >(
+                    _idc.jsonDecode(
+                      _is.SerializationManager.encodeForProtocol(record),
+                    ),
+                  ),
+            );
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i7h60t8k.TutorRelation> acceptInvitation(
+    _ist.TestSessionBuilder sessionBuilder, {
+    required int invitationId,
+    required String invitationToken,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'tutor',
+            method: 'acceptInvitation',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'tutor',
+          methodName: 'acceptInvitation',
+          parameters: _ist.testObjectToJson({
+            'invitationId': invitationId,
+            'invitationToken': invitationToken,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i7h60t8k.TutorRelation>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<void> revokeRelation(
+    _ist.TestSessionBuilder sessionBuilder, {
+    required int relationId,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'tutor',
+            method: 'revokeRelation',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'tutor',
+          methodName: 'revokeRelation',
+          parameters: _ist.testObjectToJson({'relationId': relationId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<void>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i7h60t8k.TutorRelation> updatePermissions(
+    _ist.TestSessionBuilder sessionBuilder, {
+    required int relationId,
+    required bool canViewLocation,
+    required bool canViewImages,
+    required bool canMessage,
+    required bool canReceiveAlerts,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'tutor',
+            method: 'updatePermissions',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'tutor',
+          methodName: 'updatePermissions',
+          parameters: _ist.testObjectToJson({
+            'relationId': relationId,
+            'canViewLocation': canViewLocation,
+            'canViewImages': canViewImages,
+            'canMessage': canMessage,
+            'canReceiveAlerts': canReceiveAlerts,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i7h60t8k.TutorRelation>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<List<_i7h60t8k.TutorRelation>> listMyRelations(
+    _ist.TestSessionBuilder sessionBuilder,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'tutor',
+            method: 'listMyRelations',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'tutor',
+          methodName: 'listMyRelations',
+          parameters: _ist.testObjectToJson({}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<List<_i7h60t8k.TutorRelation>>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

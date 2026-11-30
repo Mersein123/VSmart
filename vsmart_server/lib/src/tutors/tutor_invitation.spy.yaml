@@ -1,0 +1,15 @@
+class: TutorInvitation
+table: tutor_invitation
+fields:
+  inviterId: int, relation(parent=user)
+  inviteeId: int, relation(parent=user)
+  tokenHash: String
+  status: String
+  expiresAt: DateTime
+  createdAt: DateTime
+  usedAt: DateTime?
+indexes:
+  tutor_invitation_invitee_status_idx:
+    fields: inviteeId, status
+  tutor_invitation_inviter_idx:
+    fields: inviterId

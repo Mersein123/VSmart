@@ -21,6 +21,10 @@ import 'package:vsmart_client/src/protocol/auth/user.dart' as _iqy2wbek;
 import 'package:vsmart_client/src/protocol/devices/device.dart' as _i3po2aq3;
 import 'package:vsmart_client/src/protocol/greetings/greeting.dart'
     as _i9jv0667;
+import 'package:vsmart_client/src/protocol/tutors/tutor_invitation.dart'
+    as _iuuu6v0u;
+import 'package:vsmart_client/src/protocol/tutors/tutor_relation.dart'
+    as _in64l36r;
 import 'protocol.dart' as _il2as5qe;
 
 /// By extending [EmailOtpIdpBaseEndpoint], the email identity provider
@@ -444,6 +448,68 @@ class EndpointGreeting extends _isc.EndpointRef {
       );
 }
 
+/// {@category Endpoint}
+class EndpointTutor extends _isc.EndpointRef {
+  EndpointTutor(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'tutor';
+
+  _ida.Future<({_iuuu6v0u.TutorInvitation invitation, String invitationToken})>
+  createInvitation({required int inviteeId}) =>
+      caller.callServerEndpoint<
+        ({_iuuu6v0u.TutorInvitation invitation, String invitationToken})
+      >(
+        'tutor',
+        'createInvitation',
+        {'inviteeId': inviteeId},
+      );
+
+  _ida.Future<_in64l36r.TutorRelation> acceptInvitation({
+    required int invitationId,
+    required String invitationToken,
+  }) => caller.callServerEndpoint<_in64l36r.TutorRelation>(
+    'tutor',
+    'acceptInvitation',
+    {
+      'invitationId': invitationId,
+      'invitationToken': invitationToken,
+    },
+  );
+
+  _ida.Future<void> revokeRelation({required int relationId}) =>
+      caller.callServerEndpoint<void>(
+        'tutor',
+        'revokeRelation',
+        {'relationId': relationId},
+      );
+
+  _ida.Future<_in64l36r.TutorRelation> updatePermissions({
+    required int relationId,
+    required bool canViewLocation,
+    required bool canViewImages,
+    required bool canMessage,
+    required bool canReceiveAlerts,
+  }) => caller.callServerEndpoint<_in64l36r.TutorRelation>(
+    'tutor',
+    'updatePermissions',
+    {
+      'relationId': relationId,
+      'canViewLocation': canViewLocation,
+      'canViewImages': canViewImages,
+      'canMessage': canMessage,
+      'canReceiveAlerts': canReceiveAlerts,
+    },
+  );
+
+  _ida.Future<List<_in64l36r.TutorRelation>> listMyRelations() =>
+      caller.callServerEndpoint<List<_in64l36r.TutorRelation>>(
+        'tutor',
+        'listMyRelations',
+        {},
+      );
+}
+
 class Modules {
   Modules(Client client) {
     auth = _iaic.Caller(client);
@@ -487,6 +553,7 @@ class Client extends _isc.ServerpodClientShared {
     user = EndpointUser(this);
     device = EndpointDevice(this);
     greeting = EndpointGreeting(this);
+    tutor = EndpointTutor(this);
     modules = Modules(this);
   }
 
@@ -500,6 +567,8 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointGreeting greeting;
 
+  late final EndpointTutor tutor;
+
   late final Modules modules;
 
   @override
@@ -509,6 +578,7 @@ class Client extends _isc.ServerpodClientShared {
     'user': user,
     'device': device,
     'greeting': greeting,
+    'tutor': tutor,
   };
 
   @override

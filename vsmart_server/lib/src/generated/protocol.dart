@@ -18,12 +18,20 @@ import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
 import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
     as _iais;
 import 'package:vsmart_server/src/generated/devices/device.dart' as _iaw55c2m;
+import 'package:vsmart_server/src/generated/tutors/tutor_invitation.dart'
+    as _i64xffof;
+import 'package:vsmart_server/src/generated/tutors/tutor_relation.dart'
+    as _i7h60t8k;
 import 'auth/user.dart' as _ihzw26wp;
 import 'devices/device.dart' as _i6nwc3y0;
 import 'greetings/greeting.dart' as _izw8z7ou;
+import 'tutors/tutor_invitation.dart' as _ivfohas9;
+import 'tutors/tutor_relation.dart' as _iaih6z3x;
 export 'auth/user.dart';
 export 'devices/device.dart';
 export 'greetings/greeting.dart';
+export 'tutors/tutor_invitation.dart';
+export 'tutors/tutor_relation.dart';
 
 class Protocol extends _is.DatabaseSerializationManager
     implements _is.DatabaseProtocolDeserializationProvider {
@@ -41,11 +49,19 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_ihzw26wp.User>,
           _is.getType<_i6nwc3y0.Device>,
           _is.getType<_izw8z7ou.Greeting>,
+          _is.getType<_ivfohas9.TutorInvitation>,
+          _is.getType<_iaih6z3x.TutorRelation>,
           _is.getType<_ihzw26wp.User?>,
           _is.getType<_i6nwc3y0.Device?>,
           _is.getType<_izw8z7ou.Greeting?>,
+          _is.getType<_ivfohas9.TutorInvitation?>,
+          _is.getType<_iaih6z3x.TutorRelation?>,
           _is.getType<({_iaw55c2m.Device device, String pairingSecret})>,
           _is.getType<List<_iaw55c2m.Device>>,
+          _is.getType<
+            ({_i64xffof.TutorInvitation invitation, String invitationToken})
+          >,
+          _is.getType<List<_i7h60t8k.TutorRelation>>,
         ],
         modules: const [
           _iais.Protocol.new,
@@ -56,6 +72,8 @@ class Protocol extends _is.DatabaseSerializationManager
           'User',
           'Device',
           'Greeting',
+          'TutorInvitation',
+          'TutorRelation',
         ],
       );
 
@@ -184,6 +202,263 @@ class Protocol extends _is.DatabaseSerializationManager
       managed: true,
     ),
     _isp.TableDefinition(
+      name: 'tutor_invitation',
+      dartName: 'TutorInvitation',
+      schema: 'public',
+      module: 'vsmart',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'inviterId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'inviteeId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'tokenHash',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'status',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'expiresAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+        _isp.ColumnDefinition(
+          name: 'createdAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+        _isp.ColumnDefinition(
+          name: 'usedAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: true,
+          dartType: 'DateTime?',
+        ),
+      ],
+      foreignKeys: [
+        _isp.ForeignKeyDefinition(
+          constraintName: 'tutor_invitation_fk_0',
+          columns: ['inviterId'],
+          referenceTable: 'user',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.noAction,
+          matchType: null,
+        ),
+        _isp.ForeignKeyDefinition(
+          constraintName: 'tutor_invitation_fk_1',
+          columns: ['inviteeId'],
+          referenceTable: 'user',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.noAction,
+          matchType: null,
+        ),
+      ],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'tutor_invitation_invitee_status_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'inviteeId',
+            ),
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'status',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+        _isp.IndexDefinition(
+          indexName: 'tutor_invitation_inviter_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'inviterId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _isp.TableDefinition(
+      name: 'tutor_relation',
+      dartName: 'TutorRelation',
+      schema: 'public',
+      module: 'vsmart',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'tutorId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'userId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'status',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'canViewLocation',
+          columnType: _isp.ColumnType.boolean,
+          isNullable: false,
+          dartType: 'bool',
+        ),
+        _isp.ColumnDefinition(
+          name: 'canViewImages',
+          columnType: _isp.ColumnType.boolean,
+          isNullable: false,
+          dartType: 'bool',
+        ),
+        _isp.ColumnDefinition(
+          name: 'canMessage',
+          columnType: _isp.ColumnType.boolean,
+          isNullable: false,
+          dartType: 'bool',
+        ),
+        _isp.ColumnDefinition(
+          name: 'canReceiveAlerts',
+          columnType: _isp.ColumnType.boolean,
+          isNullable: false,
+          dartType: 'bool',
+        ),
+        _isp.ColumnDefinition(
+          name: 'createdAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+        _isp.ColumnDefinition(
+          name: 'updatedAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: true,
+          dartType: 'DateTime?',
+        ),
+      ],
+      foreignKeys: [
+        _isp.ForeignKeyDefinition(
+          constraintName: 'tutor_relation_fk_0',
+          columns: ['tutorId'],
+          referenceTable: 'user',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.noAction,
+          matchType: null,
+        ),
+        _isp.ForeignKeyDefinition(
+          constraintName: 'tutor_relation_fk_1',
+          columns: ['userId'],
+          referenceTable: 'user',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.noAction,
+          matchType: null,
+        ),
+      ],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'tutor_relation_unique_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'tutorId',
+            ),
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'userId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: false,
+        ),
+        _isp.IndexDefinition(
+          indexName: 'tutor_relation_user_status_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'userId',
+            ),
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'status',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+        _isp.IndexDefinition(
+          indexName: 'tutor_relation_tutor_status_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'tutorId',
+            ),
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'status',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _isp.TableDefinition(
       name: 'user',
       dartName: 'User',
       schema: 'public',
@@ -291,6 +566,12 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _izw8z7ou.Greeting) {
       return _izw8z7ou.Greeting.fromJson(data) as T;
     }
+    if (t == _ivfohas9.TutorInvitation) {
+      return _ivfohas9.TutorInvitation.fromJson(data) as T;
+    }
+    if (t == _iaih6z3x.TutorRelation) {
+      return _iaih6z3x.TutorRelation.fromJson(data) as T;
+    }
     if (t == _is.getType<_ihzw26wp.User?>()) {
       return (data != null ? _ihzw26wp.User.fromJson(data) : null) as T;
     }
@@ -299,6 +580,14 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (t == _is.getType<_izw8z7ou.Greeting?>()) {
       return (data != null ? _izw8z7ou.Greeting.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_ivfohas9.TutorInvitation?>()) {
+      return (data != null ? _ivfohas9.TutorInvitation.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_iaih6z3x.TutorRelation?>()) {
+      return (data != null ? _iaih6z3x.TutorRelation.fromJson(data) : null)
+          as T;
     }
     if (t == _is.getType<({_iaw55c2m.Device device, String pairingSecret})>()) {
       return (
@@ -312,6 +601,25 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == List<_iaw55c2m.Device>) {
       return (data as List)
               .map((e) => deserialize<_iaw55c2m.Device>(e))
+              .toList()
+          as T;
+    }
+    if (t ==
+        _is
+            .getType<
+              ({_i64xffof.TutorInvitation invitation, String invitationToken})
+            >()) {
+      return (
+            invitation: deserialize<_i64xffof.TutorInvitation>(
+              ((data as Map)['n'] as Map)['invitation'],
+            ),
+            invitationToken: deserialize<String>(data['n']['invitationToken']),
+          )
+          as T;
+    }
+    if (t == List<_i7h60t8k.TutorRelation>) {
+      return (data as List)
+              .map((e) => deserialize<_i7h60t8k.TutorRelation>(e))
               .toList()
           as T;
     }
@@ -333,6 +641,8 @@ class Protocol extends _is.DatabaseSerializationManager
       _ihzw26wp.User => 'User',
       _i6nwc3y0.Device => 'Device',
       _izw8z7ou.Greeting => 'Greeting',
+      _ivfohas9.TutorInvitation => 'TutorInvitation',
+      _iaih6z3x.TutorRelation => 'TutorRelation',
       _ => null,
     };
   }
@@ -353,6 +663,10 @@ class Protocol extends _is.DatabaseSerializationManager
         return 'Device';
       case _izw8z7ou.Greeting():
         return 'Greeting';
+      case _ivfohas9.TutorInvitation():
+        return 'TutorInvitation';
+      case _iaih6z3x.TutorRelation():
+        return 'TutorRelation';
     }
     className = _iais.Protocol().getClassNameForObject(data);
     if (className != null) {
@@ -387,6 +701,12 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (dataClassName == 'Greeting') {
       return deserialize<_izw8z7ou.Greeting>(data['data']);
+    }
+    if (dataClassName == 'TutorInvitation') {
+      return deserialize<_ivfohas9.TutorInvitation>(data['data']);
+    }
+    if (dataClassName == 'TutorRelation') {
+      return deserialize<_iaih6z3x.TutorRelation>(data['data']);
     }
     if (dataClassName.startsWith('serverpod_auth_idp.')) {
       return _iais.Protocol().deserializeByClassName({
@@ -439,6 +759,10 @@ class Protocol extends _is.DatabaseSerializationManager
         return _ihzw26wp.User.t;
       case _i6nwc3y0.Device:
         return _i6nwc3y0.Device.t;
+      case _ivfohas9.TutorInvitation:
+        return _ivfohas9.TutorInvitation.t;
+      case _iaih6z3x.TutorRelation:
+        return _iaih6z3x.TutorRelation.t;
     }
     return null;
   }
@@ -467,6 +791,15 @@ class Protocol extends _is.DatabaseSerializationManager
         "n": {
           "device": record.device.toJson(),
           "pairingSecret": record.pairingSecret,
+        },
+      };
+    }
+    if (record
+        is ({_i64xffof.TutorInvitation invitation, String invitationToken})) {
+      return {
+        "n": {
+          "invitation": record.invitation.toJson(),
+          "invitationToken": record.invitationToken,
         },
       };
     }

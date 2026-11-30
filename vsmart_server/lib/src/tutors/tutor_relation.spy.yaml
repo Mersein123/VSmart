@@ -1,0 +1,20 @@
+class: TutorRelation
+table: tutor_relation
+fields:
+  tutorId: int, relation(parent=user)
+  userId: int, relation(parent=user)
+  status: String
+  canViewLocation: bool
+  canViewImages: bool
+  canMessage: bool
+  canReceiveAlerts: bool
+  createdAt: DateTime
+  updatedAt: DateTime?
+indexes:
+  tutor_relation_unique_idx:
+    fields: tutorId, userId
+    unique: true
+  tutor_relation_user_status_idx:
+    fields: userId, status
+  tutor_relation_tutor_status_idx:
+    fields: tutorId, status

@@ -17,12 +17,20 @@ import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
     as _iaic;
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
 import 'package:vsmart_client/src/protocol/devices/device.dart' as _i3po2aq3;
+import 'package:vsmart_client/src/protocol/tutors/tutor_invitation.dart'
+    as _iuuu6v0u;
+import 'package:vsmart_client/src/protocol/tutors/tutor_relation.dart'
+    as _in64l36r;
 import 'auth/user.dart' as _ihzw26wp;
 import 'devices/device.dart' as _i6nwc3y0;
 import 'greetings/greeting.dart' as _izw8z7ou;
+import 'tutors/tutor_invitation.dart' as _ivfohas9;
+import 'tutors/tutor_relation.dart' as _iaih6z3x;
 export 'auth/user.dart';
 export 'devices/device.dart';
 export 'greetings/greeting.dart';
+export 'tutors/tutor_invitation.dart';
+export 'tutors/tutor_relation.dart';
 export 'client.dart';
 
 class Protocol extends _isc.SerializationManager
@@ -41,11 +49,19 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_ihzw26wp.User>,
           _isc.getType<_i6nwc3y0.Device>,
           _isc.getType<_izw8z7ou.Greeting>,
+          _isc.getType<_ivfohas9.TutorInvitation>,
+          _isc.getType<_iaih6z3x.TutorRelation>,
           _isc.getType<_ihzw26wp.User?>,
           _isc.getType<_i6nwc3y0.Device?>,
           _isc.getType<_izw8z7ou.Greeting?>,
+          _isc.getType<_ivfohas9.TutorInvitation?>,
+          _isc.getType<_iaih6z3x.TutorRelation?>,
           _isc.getType<({_i3po2aq3.Device device, String pairingSecret})>,
           _isc.getType<List<_i3po2aq3.Device>>,
+          _isc.getType<
+            ({_iuuu6v0u.TutorInvitation invitation, String invitationToken})
+          >,
+          _isc.getType<List<_in64l36r.TutorRelation>>,
         ],
         modules: const [
           _iaic.Protocol.new,
@@ -55,6 +71,8 @@ class Protocol extends _isc.SerializationManager
           'User',
           'Device',
           'Greeting',
+          'TutorInvitation',
+          'TutorRelation',
         ],
       );
 
@@ -91,6 +109,12 @@ class Protocol extends _isc.SerializationManager
     if (t == _izw8z7ou.Greeting) {
       return _izw8z7ou.Greeting.fromJson(data) as T;
     }
+    if (t == _ivfohas9.TutorInvitation) {
+      return _ivfohas9.TutorInvitation.fromJson(data) as T;
+    }
+    if (t == _iaih6z3x.TutorRelation) {
+      return _iaih6z3x.TutorRelation.fromJson(data) as T;
+    }
     if (t == _isc.getType<_ihzw26wp.User?>()) {
       return (data != null ? _ihzw26wp.User.fromJson(data) : null) as T;
     }
@@ -99,6 +123,14 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _isc.getType<_izw8z7ou.Greeting?>()) {
       return (data != null ? _izw8z7ou.Greeting.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_ivfohas9.TutorInvitation?>()) {
+      return (data != null ? _ivfohas9.TutorInvitation.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_iaih6z3x.TutorRelation?>()) {
+      return (data != null ? _iaih6z3x.TutorRelation.fromJson(data) : null)
+          as T;
     }
     if (t ==
         _isc.getType<({_i3po2aq3.Device device, String pairingSecret})>()) {
@@ -113,6 +145,25 @@ class Protocol extends _isc.SerializationManager
     if (t == List<_i3po2aq3.Device>) {
       return (data as List)
               .map((e) => deserialize<_i3po2aq3.Device>(e))
+              .toList()
+          as T;
+    }
+    if (t ==
+        _isc
+            .getType<
+              ({_iuuu6v0u.TutorInvitation invitation, String invitationToken})
+            >()) {
+      return (
+            invitation: deserialize<_iuuu6v0u.TutorInvitation>(
+              ((data as Map)['n'] as Map)['invitation'],
+            ),
+            invitationToken: deserialize<String>(data['n']['invitationToken']),
+          )
+          as T;
+    }
+    if (t == List<_in64l36r.TutorRelation>) {
+      return (data as List)
+              .map((e) => deserialize<_in64l36r.TutorRelation>(e))
               .toList()
           as T;
     }
@@ -134,6 +185,8 @@ class Protocol extends _isc.SerializationManager
       _ihzw26wp.User => 'User',
       _i6nwc3y0.Device => 'Device',
       _izw8z7ou.Greeting => 'Greeting',
+      _ivfohas9.TutorInvitation => 'TutorInvitation',
+      _iaih6z3x.TutorRelation => 'TutorRelation',
       _ => null,
     };
   }
@@ -154,6 +207,10 @@ class Protocol extends _isc.SerializationManager
         return 'Device';
       case _izw8z7ou.Greeting():
         return 'Greeting';
+      case _ivfohas9.TutorInvitation():
+        return 'TutorInvitation';
+      case _iaih6z3x.TutorRelation():
+        return 'TutorRelation';
     }
     className = _iaic.Protocol().getClassNameForObject(data);
     if (className != null) {
@@ -184,6 +241,12 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'Greeting') {
       return deserialize<_izw8z7ou.Greeting>(data['data']);
+    }
+    if (dataClassName == 'TutorInvitation') {
+      return deserialize<_ivfohas9.TutorInvitation>(data['data']);
+    }
+    if (dataClassName == 'TutorRelation') {
+      return deserialize<_iaih6z3x.TutorRelation>(data['data']);
     }
     if (dataClassName.startsWith('serverpod_auth_idp.')) {
       return _iaic.Protocol().deserializeByClassName({
@@ -222,6 +285,15 @@ class Protocol extends _isc.SerializationManager
         "n": {
           "device": record.device.toJson(),
           "pairingSecret": record.pairingSecret,
+        },
+      };
+    }
+    if (record
+        is ({_iuuu6v0u.TutorInvitation invitation, String invitationToken})) {
+      return {
+        "n": {
+          "invitation": record.invitation.toJson(),
+          "invitationToken": record.invitationToken,
         },
       };
     }

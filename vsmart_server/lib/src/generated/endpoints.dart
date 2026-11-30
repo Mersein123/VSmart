@@ -21,6 +21,7 @@ import '../auth/jwt_refresh_endpoint.dart' as _inwq3ztq;
 import '../auth/user_endpoint.dart' as _ilyd3rgd;
 import '../devices/device_endpoint.dart' as _ikyh8f41;
 import '../greetings/greeting_endpoint.dart' as _il624ik7;
+import '../tutors/tutor_endpoint.dart' as _ijidgmfb;
 
 class Endpoints extends _is.EndpointDispatch {
   @override
@@ -63,6 +64,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'greeting',
+          null,
+        ),
+      'tutor': _ijidgmfb.TutorEndpoint()
+        ..initialize(
+          server,
+          'tutor',
           null,
         ),
     };
@@ -504,6 +511,131 @@ class Endpoints extends _is.EndpointDispatch {
                     session,
                     params['name'],
                   ),
+        ),
+      },
+    );
+    connectors['tutor'] = _is.EndpointConnector(
+      name: 'tutor',
+      endpoint: endpoints['tutor']!,
+      methodConnectors: {
+        'createInvitation': _is.MethodConnector(
+          name: 'createInvitation',
+          params: {
+            'inviteeId': _is.ParameterDescription(
+              name: 'inviteeId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['tutor'] as _ijidgmfb.TutorEndpoint)
+                  .createInvitation(
+                    session,
+                    inviteeId: params['inviteeId'],
+                  )
+                  .then(
+                    (record) => _i07inxcp.Protocol().mapRecordToJson(record),
+                  ),
+        ),
+        'acceptInvitation': _is.MethodConnector(
+          name: 'acceptInvitation',
+          params: {
+            'invitationId': _is.ParameterDescription(
+              name: 'invitationId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'invitationToken': _is.ParameterDescription(
+              name: 'invitationToken',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['tutor'] as _ijidgmfb.TutorEndpoint)
+                  .acceptInvitation(
+                    session,
+                    invitationId: params['invitationId'],
+                    invitationToken: params['invitationToken'],
+                  ),
+        ),
+        'revokeRelation': _is.MethodConnector(
+          name: 'revokeRelation',
+          params: {
+            'relationId': _is.ParameterDescription(
+              name: 'relationId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['tutor'] as _ijidgmfb.TutorEndpoint)
+                  .revokeRelation(
+                    session,
+                    relationId: params['relationId'],
+                  ),
+        ),
+        'updatePermissions': _is.MethodConnector(
+          name: 'updatePermissions',
+          params: {
+            'relationId': _is.ParameterDescription(
+              name: 'relationId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'canViewLocation': _is.ParameterDescription(
+              name: 'canViewLocation',
+              type: _is.getType<bool>(),
+              nullable: false,
+            ),
+            'canViewImages': _is.ParameterDescription(
+              name: 'canViewImages',
+              type: _is.getType<bool>(),
+              nullable: false,
+            ),
+            'canMessage': _is.ParameterDescription(
+              name: 'canMessage',
+              type: _is.getType<bool>(),
+              nullable: false,
+            ),
+            'canReceiveAlerts': _is.ParameterDescription(
+              name: 'canReceiveAlerts',
+              type: _is.getType<bool>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['tutor'] as _ijidgmfb.TutorEndpoint)
+                  .updatePermissions(
+                    session,
+                    relationId: params['relationId'],
+                    canViewLocation: params['canViewLocation'],
+                    canViewImages: params['canViewImages'],
+                    canMessage: params['canMessage'],
+                    canReceiveAlerts: params['canReceiveAlerts'],
+                  ),
+        ),
+        'listMyRelations': _is.MethodConnector(
+          name: 'listMyRelations',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['tutor'] as _ijidgmfb.TutorEndpoint)
+                  .listMyRelations(session),
         ),
       },
     );
