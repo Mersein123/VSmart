@@ -1,0 +1,30 @@
+services:
+  # Development services
+  postgres:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: vsmart
+      POSTGRES_PASSWORD: "Lw8Jnxc6Sy01cq_FebD4VROizRTqiQHv"
+    volumes:
+      - vsmart_data:/var/lib/postgresql/data
+
+
+  # Test services
+  postgres_test:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: vsmart_test
+      POSTGRES_PASSWORD: "VJgrggbWdLHdnqw1UuVAHXl6j_oS5Po-"
+    volumes:
+      - vsmart_test_data:/var/lib/postgresql/data
+
+
+volumes:
+  vsmart_data:
+  vsmart_test_data:

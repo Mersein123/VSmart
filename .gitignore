@@ -1,0 +1,32 @@
+# Dart / Flutter
+.dart_tool/
+.packages
+pubspec.lock
+.pub-cache/
+.pub/
+build/
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.flutter-plugins
+.flutter-plugins-dependencies
+**/generated_plugin_registrant.dart
+**/GeneratedPluginRegistrant.*
+
+# Fichiers générés par Serverpod
+**/generated_protocol.json
+**/protocol.yaml
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets / configuration locale
+.env
+*.local.yaml
