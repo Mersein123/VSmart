@@ -16,6 +16,7 @@ import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
 import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
     as _iais;
 import 'package:vsmart_server/src/generated/protocol.dart' as _i07inxcp;
+import '../admin/admin_endpoint.dart' as _ido5l6pj;
 import '../alerts/alert_endpoint.dart' as _itgxyvy1;
 import '../auth/email_idp_endpoint.dart' as _iuc1hd5t;
 import '../auth/jwt_refresh_endpoint.dart' as _inwq3ztq;
@@ -40,6 +41,12 @@ class Endpoints extends _is.EndpointDispatch {
   @override
   void initializeOwnEndpoints(_is.Server server) {
     var endpoints = <String, _is.Endpoint>{
+      'admin': _ido5l6pj.AdminEndpoint()
+        ..initialize(
+          server,
+          'admin',
+          null,
+        ),
       'alert': _itgxyvy1.AlertEndpoint()
         ..initialize(
           server,
@@ -101,6 +108,72 @@ class Endpoints extends _is.EndpointDispatch {
           null,
         ),
     };
+    connectors['admin'] = _is.EndpointConnector(
+      name: 'admin',
+      endpoint: endpoints['admin']!,
+      methodConnectors: {
+        'getStats': _is.MethodConnector(
+          name: 'getStats',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['admin'] as _ido5l6pj.AdminEndpoint)
+                  .getStats(session),
+        ),
+        'getActivityLogs': _is.MethodConnector(
+          name: 'getActivityLogs',
+          params: {
+            'limit': _is.ParameterDescription(
+              name: 'limit',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['admin'] as _ido5l6pj.AdminEndpoint)
+                  .getActivityLogs(
+                    session,
+                    limit: params['limit'],
+                  ),
+        ),
+        'recordSensitiveAction': _is.MethodConnector(
+          name: 'recordSensitiveAction',
+          params: {
+            'action': _is.ParameterDescription(
+              name: 'action',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'targetType': _is.ParameterDescription(
+              name: 'targetType',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'targetId': _is.ParameterDescription(
+              name: 'targetId',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['admin'] as _ido5l6pj.AdminEndpoint)
+                  .recordSensitiveAction(
+                    session,
+                    action: params['action'],
+                    targetType: params['targetType'],
+                    targetId: params['targetId'],
+                  ),
+        ),
+      },
+    );
     connectors['alert'] = _is.EndpointConnector(
       name: 'alert',
       endpoint: endpoints['alert']!,

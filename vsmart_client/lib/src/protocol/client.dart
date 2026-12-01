@@ -17,6 +17,8 @@ import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
 import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
     as _iaic;
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
+import 'package:vsmart_client/src/protocol/admin/activity_log.dart'
+    as _im2loy5l;
 import 'package:vsmart_client/src/protocol/alerts/alert.dart' as _ihudv8wr;
 import 'package:vsmart_client/src/protocol/auth/user.dart' as _iqy2wbek;
 import 'package:vsmart_client/src/protocol/devices/device.dart' as _i3po2aq3;
@@ -33,6 +35,43 @@ import 'package:vsmart_client/src/protocol/tutors/tutor_invitation.dart'
 import 'package:vsmart_client/src/protocol/tutors/tutor_relation.dart'
     as _in64l36r;
 import 'protocol.dart' as _il2as5qe;
+
+/// {@category Endpoint}
+class EndpointAdmin extends _isc.EndpointRef {
+  EndpointAdmin(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'admin';
+
+  _ida.Future<Map<String, int>> getStats() =>
+      caller.callServerEndpoint<Map<String, int>>(
+        'admin',
+        'getStats',
+        {},
+      );
+
+  _ida.Future<List<_im2loy5l.ActivityLog>> getActivityLogs({
+    required int limit,
+  }) => caller.callServerEndpoint<List<_im2loy5l.ActivityLog>>(
+    'admin',
+    'getActivityLogs',
+    {'limit': limit},
+  );
+
+  _ida.Future<_im2loy5l.ActivityLog> recordSensitiveAction({
+    required String action,
+    required String targetType,
+    String? targetId,
+  }) => caller.callServerEndpoint<_im2loy5l.ActivityLog>(
+    'admin',
+    'recordSensitiveAction',
+    {
+      'action': action,
+      'targetType': targetType,
+      'targetId': targetId,
+    },
+  );
+}
 
 /// {@category Endpoint}
 class EndpointAlert extends _isc.EndpointRef {
@@ -772,6 +811,7 @@ class Client extends _isc.ServerpodClientShared {
              disconnectStreamsOnLostInternetConnection,
          httpClientOverride: httpClientOverride,
        ) {
+    admin = EndpointAdmin(this);
     alert = EndpointAlert(this);
     emailIdp = EndpointEmailIdp(this);
     jwtRefresh = EndpointJwtRefresh(this);
@@ -784,6 +824,8 @@ class Client extends _isc.ServerpodClientShared {
     tutor = EndpointTutor(this);
     modules = Modules(this);
   }
+
+  late final EndpointAdmin admin;
 
   late final EndpointAlert alert;
 
@@ -809,6 +851,7 @@ class Client extends _isc.ServerpodClientShared {
 
   @override
   Map<String, _isc.EndpointRef> get endpointRefLookup => {
+    'admin': admin,
     'alert': alert,
     'emailIdp': emailIdp,
     'jwtRefresh': jwtRefresh,

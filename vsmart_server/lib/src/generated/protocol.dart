@@ -17,6 +17,8 @@ import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
     as _iacs;
 import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
     as _iais;
+import 'package:vsmart_server/src/generated/admin/activity_log.dart'
+    as _iuumxfu6;
 import 'package:vsmart_server/src/generated/alerts/alert.dart' as _ibwbyhyb;
 import 'package:vsmart_server/src/generated/devices/device.dart' as _iaw55c2m;
 import 'package:vsmart_server/src/generated/geolocation/location_point.dart'
@@ -29,6 +31,7 @@ import 'package:vsmart_server/src/generated/tutors/tutor_invitation.dart'
     as _i64xffof;
 import 'package:vsmart_server/src/generated/tutors/tutor_relation.dart'
     as _i7h60t8k;
+import 'admin/activity_log.dart' as _ihymk5x2;
 import 'alerts/alert.dart' as _idr76sms;
 import 'auth/user.dart' as _ihzw26wp;
 import 'devices/device.dart' as _i6nwc3y0;
@@ -39,6 +42,7 @@ import 'messaging/conversation.dart' as _iv449end;
 import 'messaging/message.dart' as _iehwo93n;
 import 'tutors/tutor_invitation.dart' as _ivfohas9;
 import 'tutors/tutor_relation.dart' as _iaih6z3x;
+export 'admin/activity_log.dart';
 export 'alerts/alert.dart';
 export 'auth/user.dart';
 export 'devices/device.dart';
@@ -63,6 +67,7 @@ class Protocol extends _is.DatabaseSerializationManager
       _is.ProtocolDeserialization.cached(
         this,
         types: const [
+          _is.getType<_ihymk5x2.ActivityLog>,
           _is.getType<_idr76sms.Alert>,
           _is.getType<_ihzw26wp.User>,
           _is.getType<_i6nwc3y0.Device>,
@@ -73,6 +78,7 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_iehwo93n.Message>,
           _is.getType<_ivfohas9.TutorInvitation>,
           _is.getType<_iaih6z3x.TutorRelation>,
+          _is.getType<_ihymk5x2.ActivityLog?>,
           _is.getType<_idr76sms.Alert?>,
           _is.getType<_ihzw26wp.User?>,
           _is.getType<_i6nwc3y0.Device?>,
@@ -83,6 +89,8 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_iehwo93n.Message?>,
           _is.getType<_ivfohas9.TutorInvitation?>,
           _is.getType<_iaih6z3x.TutorRelation?>,
+          _is.getType<Map<String, int>>,
+          _is.getType<List<_iuumxfu6.ActivityLog>>,
           _is.getType<List<_ibwbyhyb.Alert>>,
           _is.getType<({_iaw55c2m.Device device, String pairingSecret})>,
           _is.getType<List<_iaw55c2m.Device>>,
@@ -100,6 +108,7 @@ class Protocol extends _is.DatabaseSerializationManager
           _isp.Protocol.new,
         ],
         classNames: const [
+          'ActivityLog',
           'Alert',
           'User',
           'Device',
@@ -121,6 +130,68 @@ class Protocol extends _is.DatabaseSerializationManager
   ];
 
   static List<_isp.TableDefinition> get _ownTableDefinitions => [
+    _isp.TableDefinition(
+      name: 'activity_log',
+      dartName: 'ActivityLog',
+      schema: 'public',
+      module: 'vsmart',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'actorUserId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: true,
+          dartType: 'int?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'action',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'targetType',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'targetId',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'createdAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+      ],
+      foreignKeys: [],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'activity_log_created_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'createdAt',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
     _isp.TableDefinition(
       name: 'alert',
       dartName: 'Alert',
@@ -1091,6 +1162,9 @@ class Protocol extends _is.DatabaseSerializationManager
       }
     }
 
+    if (t == _ihymk5x2.ActivityLog) {
+      return _ihymk5x2.ActivityLog.fromJson(data) as T;
+    }
     if (t == _idr76sms.Alert) {
       return _idr76sms.Alert.fromJson(data) as T;
     }
@@ -1120,6 +1194,9 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (t == _iaih6z3x.TutorRelation) {
       return _iaih6z3x.TutorRelation.fromJson(data) as T;
+    }
+    if (t == _is.getType<_ihymk5x2.ActivityLog?>()) {
+      return (data != null ? _ihymk5x2.ActivityLog.fromJson(data) : null) as T;
     }
     if (t == _is.getType<_idr76sms.Alert?>()) {
       return (data != null ? _idr76sms.Alert.fromJson(data) : null) as T;
@@ -1152,6 +1229,18 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (t == _is.getType<_iaih6z3x.TutorRelation?>()) {
       return (data != null ? _iaih6z3x.TutorRelation.fromJson(data) : null)
+          as T;
+    }
+    if (t == Map<String, int>) {
+      return (data as Map).map(
+            (k, v) => MapEntry(deserialize<String>(k), deserialize<int>(v)),
+          )
+          as T;
+    }
+    if (t == List<_iuumxfu6.ActivityLog>) {
+      return (data as List)
+              .map((e) => deserialize<_iuumxfu6.ActivityLog>(e))
+              .toList()
           as T;
     }
     if (t == List<_ibwbyhyb.Alert>) {
@@ -1225,6 +1314,7 @@ class Protocol extends _is.DatabaseSerializationManager
 
   static String? getClassNameForType(Type type) {
     return switch (type) {
+      _ihymk5x2.ActivityLog => 'ActivityLog',
       _idr76sms.Alert => 'Alert',
       _ihzw26wp.User => 'User',
       _i6nwc3y0.Device => 'Device',
@@ -1249,6 +1339,8 @@ class Protocol extends _is.DatabaseSerializationManager
     }
 
     switch (data) {
+      case _ihymk5x2.ActivityLog():
+        return 'ActivityLog';
       case _idr76sms.Alert():
         return 'Alert';
       case _ihzw26wp.User():
@@ -1294,6 +1386,9 @@ class Protocol extends _is.DatabaseSerializationManager
     var dataClassName = data['className'];
     if (dataClassName is! String) {
       return super.deserializeByClassName(data);
+    }
+    if (dataClassName == 'ActivityLog') {
+      return deserialize<_ihymk5x2.ActivityLog>(data['data']);
     }
     if (dataClassName == 'Alert') {
       return deserialize<_idr76sms.Alert>(data['data']);
@@ -1372,6 +1467,8 @@ class Protocol extends _is.DatabaseSerializationManager
       }
     }
     switch (t) {
+      case _ihymk5x2.ActivityLog:
+        return _ihymk5x2.ActivityLog.t;
       case _idr76sms.Alert:
         return _idr76sms.Alert.t;
       case _ihzw26wp.User:

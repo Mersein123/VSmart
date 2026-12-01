@@ -16,6 +16,8 @@ import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
 import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
     as _iaic;
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
+import 'package:vsmart_client/src/protocol/admin/activity_log.dart'
+    as _im2loy5l;
 import 'package:vsmart_client/src/protocol/alerts/alert.dart' as _ihudv8wr;
 import 'package:vsmart_client/src/protocol/devices/device.dart' as _i3po2aq3;
 import 'package:vsmart_client/src/protocol/geolocation/location_point.dart'
@@ -26,6 +28,7 @@ import 'package:vsmart_client/src/protocol/tutors/tutor_invitation.dart'
     as _iuuu6v0u;
 import 'package:vsmart_client/src/protocol/tutors/tutor_relation.dart'
     as _in64l36r;
+import 'admin/activity_log.dart' as _ihymk5x2;
 import 'alerts/alert.dart' as _idr76sms;
 import 'auth/user.dart' as _ihzw26wp;
 import 'devices/device.dart' as _i6nwc3y0;
@@ -36,6 +39,7 @@ import 'messaging/conversation.dart' as _iv449end;
 import 'messaging/message.dart' as _iehwo93n;
 import 'tutors/tutor_invitation.dart' as _ivfohas9;
 import 'tutors/tutor_relation.dart' as _iaih6z3x;
+export 'admin/activity_log.dart';
 export 'alerts/alert.dart';
 export 'auth/user.dart';
 export 'devices/device.dart';
@@ -61,6 +65,7 @@ class Protocol extends _isc.SerializationManager
       _isc.ProtocolDeserialization.cached(
         this,
         types: const [
+          _isc.getType<_ihymk5x2.ActivityLog>,
           _isc.getType<_idr76sms.Alert>,
           _isc.getType<_ihzw26wp.User>,
           _isc.getType<_i6nwc3y0.Device>,
@@ -71,6 +76,7 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_iehwo93n.Message>,
           _isc.getType<_ivfohas9.TutorInvitation>,
           _isc.getType<_iaih6z3x.TutorRelation>,
+          _isc.getType<_ihymk5x2.ActivityLog?>,
           _isc.getType<_idr76sms.Alert?>,
           _isc.getType<_ihzw26wp.User?>,
           _isc.getType<_i6nwc3y0.Device?>,
@@ -81,6 +87,8 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_iehwo93n.Message?>,
           _isc.getType<_ivfohas9.TutorInvitation?>,
           _isc.getType<_iaih6z3x.TutorRelation?>,
+          _isc.getType<Map<String, int>>,
+          _isc.getType<List<_im2loy5l.ActivityLog>>,
           _isc.getType<List<_ihudv8wr.Alert>>,
           _isc.getType<({_i3po2aq3.Device device, String pairingSecret})>,
           _isc.getType<List<_i3po2aq3.Device>>,
@@ -97,6 +105,7 @@ class Protocol extends _isc.SerializationManager
           _iacc.Protocol.new,
         ],
         classNames: const [
+          'ActivityLog',
           'Alert',
           'User',
           'Device',
@@ -134,6 +143,9 @@ class Protocol extends _isc.SerializationManager
       }
     }
 
+    if (t == _ihymk5x2.ActivityLog) {
+      return _ihymk5x2.ActivityLog.fromJson(data) as T;
+    }
     if (t == _idr76sms.Alert) {
       return _idr76sms.Alert.fromJson(data) as T;
     }
@@ -163,6 +175,9 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _iaih6z3x.TutorRelation) {
       return _iaih6z3x.TutorRelation.fromJson(data) as T;
+    }
+    if (t == _isc.getType<_ihymk5x2.ActivityLog?>()) {
+      return (data != null ? _ihymk5x2.ActivityLog.fromJson(data) : null) as T;
     }
     if (t == _isc.getType<_idr76sms.Alert?>()) {
       return (data != null ? _idr76sms.Alert.fromJson(data) : null) as T;
@@ -195,6 +210,18 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _isc.getType<_iaih6z3x.TutorRelation?>()) {
       return (data != null ? _iaih6z3x.TutorRelation.fromJson(data) : null)
+          as T;
+    }
+    if (t == Map<String, int>) {
+      return (data as Map).map(
+            (k, v) => MapEntry(deserialize<String>(k), deserialize<int>(v)),
+          )
+          as T;
+    }
+    if (t == List<_im2loy5l.ActivityLog>) {
+      return (data as List)
+              .map((e) => deserialize<_im2loy5l.ActivityLog>(e))
+              .toList()
           as T;
     }
     if (t == List<_ihudv8wr.Alert>) {
@@ -269,6 +296,7 @@ class Protocol extends _isc.SerializationManager
 
   static String? getClassNameForType(Type type) {
     return switch (type) {
+      _ihymk5x2.ActivityLog => 'ActivityLog',
       _idr76sms.Alert => 'Alert',
       _ihzw26wp.User => 'User',
       _i6nwc3y0.Device => 'Device',
@@ -293,6 +321,8 @@ class Protocol extends _isc.SerializationManager
     }
 
     switch (data) {
+      case _ihymk5x2.ActivityLog():
+        return 'ActivityLog';
       case _idr76sms.Alert():
         return 'Alert';
       case _ihzw26wp.User():
@@ -334,6 +364,9 @@ class Protocol extends _isc.SerializationManager
     var dataClassName = data['className'];
     if (dataClassName is! String) {
       return super.deserializeByClassName(data);
+    }
+    if (dataClassName == 'ActivityLog') {
+      return deserialize<_ihymk5x2.ActivityLog>(data['data']);
     }
     if (dataClassName == 'Alert') {
       return deserialize<_idr76sms.Alert>(data['data']);

@@ -1,0 +1,11 @@
+class: ActivityLog
+table: activity_log
+fields:
+  actorUserId: int?
+  action: String
+  targetType: String
+  targetId: String?
+  createdAt: DateTime
+indexes:
+  activity_log_created_idx:
+    fields: createdAt
