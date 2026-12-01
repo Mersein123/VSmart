@@ -1,0 +1,11 @@
+class: Message
+table: message
+fields:
+  conversationId: int, relation(parent=conversation)
+  senderId: int, relation(parent=user)
+  recipientType: String
+  content: String
+  createdAt: DateTime
+indexes:
+  message_conversation_created_idx:
+    fields: conversationId, createdAt

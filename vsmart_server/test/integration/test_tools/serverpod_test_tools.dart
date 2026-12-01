@@ -27,6 +27,10 @@ import 'package:vsmart_server/src/generated/geolocation/location_point.dart'
     as _i3dmkeij;
 import 'package:vsmart_server/src/generated/greetings/greeting.dart'
     as _i6bchpl4;
+import 'package:vsmart_server/src/generated/messaging/conversation.dart'
+    as _i684llh8;
+import 'package:vsmart_server/src/generated/messaging/message.dart'
+    as _i41p5ieo;
 import 'package:vsmart_server/src/generated/protocol.dart' as _i07inxcp;
 import 'package:vsmart_server/src/generated/tutors/tutor_invitation.dart'
     as _i64xffof;
@@ -179,6 +183,8 @@ class TestEndpoints {
 
   late final _GreetingEndpoint greeting;
 
+  late final _MessagingEndpoint messaging;
+
   late final _TutorEndpoint tutor;
 }
 
@@ -214,6 +220,10 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     greeting = _GreetingEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    messaging = _MessagingEndpoint(
       endpoints,
       serializationManager,
     );
@@ -1300,6 +1310,120 @@ class _GreetingEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<_i6bchpl4.Greeting>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
+class _MessagingEndpoint {
+  _MessagingEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<_i684llh8.Conversation> getOrCreateConversation(
+    _ist.TestSessionBuilder sessionBuilder, {
+    required int tutorId,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'messaging',
+            method: 'getOrCreateConversation',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'messaging',
+          methodName: 'getOrCreateConversation',
+          parameters: _ist.testObjectToJson({'tutorId': tutorId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i684llh8.Conversation>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i41p5ieo.Message> sendMessage(
+    _ist.TestSessionBuilder sessionBuilder, {
+    required int conversationId,
+    required String recipientType,
+    required String content,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'messaging',
+            method: 'sendMessage',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'messaging',
+          methodName: 'sendMessage',
+          parameters: _ist.testObjectToJson({
+            'conversationId': conversationId,
+            'recipientType': recipientType,
+            'content': content,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i41p5ieo.Message>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<List<_i41p5ieo.Message>> getMessages(
+    _ist.TestSessionBuilder sessionBuilder, {
+    required int conversationId,
+    required int limit,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'messaging',
+            method: 'getMessages',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'messaging',
+          methodName: 'getMessages',
+          parameters: _ist.testObjectToJson({
+            'conversationId': conversationId,
+            'limit': limit,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<List<_i41p5ieo.Message>>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

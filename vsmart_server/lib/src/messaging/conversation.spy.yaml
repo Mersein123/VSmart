@@ -1,0 +1,12 @@
+class: Conversation
+table: conversation
+fields:
+  userId: int, relation(parent=user)
+  tutorId: int, relation(parent=user)
+  status: String
+  createdAt: DateTime
+  updatedAt: DateTime?
+indexes:
+  conversation_unique_idx:
+    fields: userId, tutorId
+    unique: true

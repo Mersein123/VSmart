@@ -24,6 +24,9 @@ import 'package:vsmart_client/src/protocol/geolocation/location_point.dart'
     as _icjzgz01;
 import 'package:vsmart_client/src/protocol/greetings/greeting.dart'
     as _i9jv0667;
+import 'package:vsmart_client/src/protocol/messaging/conversation.dart'
+    as _i9blozdh;
+import 'package:vsmart_client/src/protocol/messaging/message.dart' as _inibw6re;
 import 'package:vsmart_client/src/protocol/tutors/tutor_invitation.dart'
     as _iuuu6v0u;
 import 'package:vsmart_client/src/protocol/tutors/tutor_relation.dart'
@@ -581,6 +584,48 @@ class EndpointGreeting extends _isc.EndpointRef {
 }
 
 /// {@category Endpoint}
+class EndpointMessaging extends _isc.EndpointRef {
+  EndpointMessaging(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'messaging';
+
+  _ida.Future<_i9blozdh.Conversation> getOrCreateConversation({
+    required int tutorId,
+  }) => caller.callServerEndpoint<_i9blozdh.Conversation>(
+    'messaging',
+    'getOrCreateConversation',
+    {'tutorId': tutorId},
+  );
+
+  _ida.Future<_inibw6re.Message> sendMessage({
+    required int conversationId,
+    required String recipientType,
+    required String content,
+  }) => caller.callServerEndpoint<_inibw6re.Message>(
+    'messaging',
+    'sendMessage',
+    {
+      'conversationId': conversationId,
+      'recipientType': recipientType,
+      'content': content,
+    },
+  );
+
+  _ida.Future<List<_inibw6re.Message>> getMessages({
+    required int conversationId,
+    required int limit,
+  }) => caller.callServerEndpoint<List<_inibw6re.Message>>(
+    'messaging',
+    'getMessages',
+    {
+      'conversationId': conversationId,
+      'limit': limit,
+    },
+  );
+}
+
+/// {@category Endpoint}
 class EndpointTutor extends _isc.EndpointRef {
   EndpointTutor(_isc.EndpointCaller caller) : super(caller);
 
@@ -687,6 +732,7 @@ class Client extends _isc.ServerpodClientShared {
     device = EndpointDevice(this);
     geolocation = EndpointGeolocation(this);
     greeting = EndpointGreeting(this);
+    messaging = EndpointMessaging(this);
     tutor = EndpointTutor(this);
     modules = Modules(this);
   }
@@ -705,6 +751,8 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointGreeting greeting;
 
+  late final EndpointMessaging messaging;
+
   late final EndpointTutor tutor;
 
   late final Modules modules;
@@ -718,6 +766,7 @@ class Client extends _isc.ServerpodClientShared {
     'device': device,
     'geolocation': geolocation,
     'greeting': greeting,
+    'messaging': messaging,
     'tutor': tutor,
   };
 

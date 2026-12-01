@@ -21,6 +21,8 @@ import 'package:vsmart_server/src/generated/alerts/alert.dart' as _ibwbyhyb;
 import 'package:vsmart_server/src/generated/devices/device.dart' as _iaw55c2m;
 import 'package:vsmart_server/src/generated/geolocation/location_point.dart'
     as _i3dmkeij;
+import 'package:vsmart_server/src/generated/messaging/message.dart'
+    as _i41p5ieo;
 import 'package:vsmart_server/src/generated/tutors/tutor_invitation.dart'
     as _i64xffof;
 import 'package:vsmart_server/src/generated/tutors/tutor_relation.dart'
@@ -30,6 +32,8 @@ import 'auth/user.dart' as _ihzw26wp;
 import 'devices/device.dart' as _i6nwc3y0;
 import 'geolocation/location_point.dart' as _idk6x9yc;
 import 'greetings/greeting.dart' as _izw8z7ou;
+import 'messaging/conversation.dart' as _iv449end;
+import 'messaging/message.dart' as _iehwo93n;
 import 'tutors/tutor_invitation.dart' as _ivfohas9;
 import 'tutors/tutor_relation.dart' as _iaih6z3x;
 export 'alerts/alert.dart';
@@ -37,6 +41,8 @@ export 'auth/user.dart';
 export 'devices/device.dart';
 export 'geolocation/location_point.dart';
 export 'greetings/greeting.dart';
+export 'messaging/conversation.dart';
+export 'messaging/message.dart';
 export 'tutors/tutor_invitation.dart';
 export 'tutors/tutor_relation.dart';
 
@@ -58,6 +64,8 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_i6nwc3y0.Device>,
           _is.getType<_idk6x9yc.LocationPoint>,
           _is.getType<_izw8z7ou.Greeting>,
+          _is.getType<_iv449end.Conversation>,
+          _is.getType<_iehwo93n.Message>,
           _is.getType<_ivfohas9.TutorInvitation>,
           _is.getType<_iaih6z3x.TutorRelation>,
           _is.getType<_idr76sms.Alert?>,
@@ -65,12 +73,15 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_i6nwc3y0.Device?>,
           _is.getType<_idk6x9yc.LocationPoint?>,
           _is.getType<_izw8z7ou.Greeting?>,
+          _is.getType<_iv449end.Conversation?>,
+          _is.getType<_iehwo93n.Message?>,
           _is.getType<_ivfohas9.TutorInvitation?>,
           _is.getType<_iaih6z3x.TutorRelation?>,
           _is.getType<List<_ibwbyhyb.Alert>>,
           _is.getType<({_iaw55c2m.Device device, String pairingSecret})>,
           _is.getType<List<_iaw55c2m.Device>>,
           _is.getType<List<_i3dmkeij.LocationPoint>>,
+          _is.getType<List<_i41p5ieo.Message>>,
           _is.getType<
             ({_i64xffof.TutorInvitation invitation, String invitationToken})
           >,
@@ -87,6 +98,8 @@ class Protocol extends _is.DatabaseSerializationManager
           'Device',
           'LocationPoint',
           'Greeting',
+          'Conversation',
+          'Message',
           'TutorInvitation',
           'TutorRelation',
         ],
@@ -203,6 +216,93 @@ class Protocol extends _is.DatabaseSerializationManager
           ],
           type: 'btree',
           isUnique: false,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _isp.TableDefinition(
+      name: 'conversation',
+      dartName: 'Conversation',
+      schema: 'public',
+      module: 'vsmart',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'userId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'tutorId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'status',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'createdAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+        _isp.ColumnDefinition(
+          name: 'updatedAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: true,
+          dartType: 'DateTime?',
+        ),
+      ],
+      foreignKeys: [
+        _isp.ForeignKeyDefinition(
+          constraintName: 'conversation_fk_0',
+          columns: ['userId'],
+          referenceTable: 'user',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.noAction,
+          matchType: null,
+        ),
+        _isp.ForeignKeyDefinition(
+          constraintName: 'conversation_fk_1',
+          columns: ['tutorId'],
+          referenceTable: 'user',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.noAction,
+          matchType: null,
+        ),
+      ],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'conversation_unique_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'userId',
+            ),
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'tutorId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
           isPrimary: false,
         ),
       ],
@@ -433,6 +533,93 @@ class Protocol extends _is.DatabaseSerializationManager
           ],
           type: 'btree',
           isUnique: true,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _isp.TableDefinition(
+      name: 'message',
+      dartName: 'Message',
+      schema: 'public',
+      module: 'vsmart',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'conversationId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'senderId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'recipientType',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'content',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'createdAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+      ],
+      foreignKeys: [
+        _isp.ForeignKeyDefinition(
+          constraintName: 'message_fk_0',
+          columns: ['conversationId'],
+          referenceTable: 'conversation',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.noAction,
+          matchType: null,
+        ),
+        _isp.ForeignKeyDefinition(
+          constraintName: 'message_fk_1',
+          columns: ['senderId'],
+          referenceTable: 'user',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.noAction,
+          matchType: null,
+        ),
+      ],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'message_conversation_created_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'conversationId',
+            ),
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'createdAt',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
           isPrimary: false,
         ),
       ],
@@ -809,6 +996,12 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _izw8z7ou.Greeting) {
       return _izw8z7ou.Greeting.fromJson(data) as T;
     }
+    if (t == _iv449end.Conversation) {
+      return _iv449end.Conversation.fromJson(data) as T;
+    }
+    if (t == _iehwo93n.Message) {
+      return _iehwo93n.Message.fromJson(data) as T;
+    }
     if (t == _ivfohas9.TutorInvitation) {
       return _ivfohas9.TutorInvitation.fromJson(data) as T;
     }
@@ -830,6 +1023,12 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (t == _is.getType<_izw8z7ou.Greeting?>()) {
       return (data != null ? _izw8z7ou.Greeting.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_iv449end.Conversation?>()) {
+      return (data != null ? _iv449end.Conversation.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_iehwo93n.Message?>()) {
+      return (data != null ? _iehwo93n.Message.fromJson(data) : null) as T;
     }
     if (t == _is.getType<_ivfohas9.TutorInvitation?>()) {
       return (data != null ? _ivfohas9.TutorInvitation.fromJson(data) : null)
@@ -861,6 +1060,12 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == List<_i3dmkeij.LocationPoint>) {
       return (data as List)
               .map((e) => deserialize<_i3dmkeij.LocationPoint>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_i41p5ieo.Message>) {
+      return (data as List)
+              .map((e) => deserialize<_i41p5ieo.Message>(e))
               .toList()
           as T;
     }
@@ -903,6 +1108,8 @@ class Protocol extends _is.DatabaseSerializationManager
       _i6nwc3y0.Device => 'Device',
       _idk6x9yc.LocationPoint => 'LocationPoint',
       _izw8z7ou.Greeting => 'Greeting',
+      _iv449end.Conversation => 'Conversation',
+      _iehwo93n.Message => 'Message',
       _ivfohas9.TutorInvitation => 'TutorInvitation',
       _iaih6z3x.TutorRelation => 'TutorRelation',
       _ => null,
@@ -929,6 +1136,10 @@ class Protocol extends _is.DatabaseSerializationManager
         return 'LocationPoint';
       case _izw8z7ou.Greeting():
         return 'Greeting';
+      case _iv449end.Conversation():
+        return 'Conversation';
+      case _iehwo93n.Message():
+        return 'Message';
       case _ivfohas9.TutorInvitation():
         return 'TutorInvitation';
       case _iaih6z3x.TutorRelation():
@@ -973,6 +1184,12 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (dataClassName == 'Greeting') {
       return deserialize<_izw8z7ou.Greeting>(data['data']);
+    }
+    if (dataClassName == 'Conversation') {
+      return deserialize<_iv449end.Conversation>(data['data']);
+    }
+    if (dataClassName == 'Message') {
+      return deserialize<_iehwo93n.Message>(data['data']);
     }
     if (dataClassName == 'TutorInvitation') {
       return deserialize<_ivfohas9.TutorInvitation>(data['data']);
@@ -1035,6 +1252,10 @@ class Protocol extends _is.DatabaseSerializationManager
         return _i6nwc3y0.Device.t;
       case _idk6x9yc.LocationPoint:
         return _idk6x9yc.LocationPoint.t;
+      case _iv449end.Conversation:
+        return _iv449end.Conversation.t;
+      case _iehwo93n.Message:
+        return _iehwo93n.Message.t;
       case _ivfohas9.TutorInvitation:
         return _ivfohas9.TutorInvitation.t;
       case _iaih6z3x.TutorRelation:

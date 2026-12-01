@@ -20,6 +20,7 @@ import 'package:vsmart_client/src/protocol/alerts/alert.dart' as _ihudv8wr;
 import 'package:vsmart_client/src/protocol/devices/device.dart' as _i3po2aq3;
 import 'package:vsmart_client/src/protocol/geolocation/location_point.dart'
     as _icjzgz01;
+import 'package:vsmart_client/src/protocol/messaging/message.dart' as _inibw6re;
 import 'package:vsmart_client/src/protocol/tutors/tutor_invitation.dart'
     as _iuuu6v0u;
 import 'package:vsmart_client/src/protocol/tutors/tutor_relation.dart'
@@ -29,6 +30,8 @@ import 'auth/user.dart' as _ihzw26wp;
 import 'devices/device.dart' as _i6nwc3y0;
 import 'geolocation/location_point.dart' as _idk6x9yc;
 import 'greetings/greeting.dart' as _izw8z7ou;
+import 'messaging/conversation.dart' as _iv449end;
+import 'messaging/message.dart' as _iehwo93n;
 import 'tutors/tutor_invitation.dart' as _ivfohas9;
 import 'tutors/tutor_relation.dart' as _iaih6z3x;
 export 'alerts/alert.dart';
@@ -36,6 +39,8 @@ export 'auth/user.dart';
 export 'devices/device.dart';
 export 'geolocation/location_point.dart';
 export 'greetings/greeting.dart';
+export 'messaging/conversation.dart';
+export 'messaging/message.dart';
 export 'tutors/tutor_invitation.dart';
 export 'tutors/tutor_relation.dart';
 export 'client.dart';
@@ -58,6 +63,8 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_i6nwc3y0.Device>,
           _isc.getType<_idk6x9yc.LocationPoint>,
           _isc.getType<_izw8z7ou.Greeting>,
+          _isc.getType<_iv449end.Conversation>,
+          _isc.getType<_iehwo93n.Message>,
           _isc.getType<_ivfohas9.TutorInvitation>,
           _isc.getType<_iaih6z3x.TutorRelation>,
           _isc.getType<_idr76sms.Alert?>,
@@ -65,12 +72,15 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_i6nwc3y0.Device?>,
           _isc.getType<_idk6x9yc.LocationPoint?>,
           _isc.getType<_izw8z7ou.Greeting?>,
+          _isc.getType<_iv449end.Conversation?>,
+          _isc.getType<_iehwo93n.Message?>,
           _isc.getType<_ivfohas9.TutorInvitation?>,
           _isc.getType<_iaih6z3x.TutorRelation?>,
           _isc.getType<List<_ihudv8wr.Alert>>,
           _isc.getType<({_i3po2aq3.Device device, String pairingSecret})>,
           _isc.getType<List<_i3po2aq3.Device>>,
           _isc.getType<List<_icjzgz01.LocationPoint>>,
+          _isc.getType<List<_inibw6re.Message>>,
           _isc.getType<
             ({_iuuu6v0u.TutorInvitation invitation, String invitationToken})
           >,
@@ -86,6 +96,8 @@ class Protocol extends _isc.SerializationManager
           'Device',
           'LocationPoint',
           'Greeting',
+          'Conversation',
+          'Message',
           'TutorInvitation',
           'TutorRelation',
         ],
@@ -130,6 +142,12 @@ class Protocol extends _isc.SerializationManager
     if (t == _izw8z7ou.Greeting) {
       return _izw8z7ou.Greeting.fromJson(data) as T;
     }
+    if (t == _iv449end.Conversation) {
+      return _iv449end.Conversation.fromJson(data) as T;
+    }
+    if (t == _iehwo93n.Message) {
+      return _iehwo93n.Message.fromJson(data) as T;
+    }
     if (t == _ivfohas9.TutorInvitation) {
       return _ivfohas9.TutorInvitation.fromJson(data) as T;
     }
@@ -151,6 +169,12 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _isc.getType<_izw8z7ou.Greeting?>()) {
       return (data != null ? _izw8z7ou.Greeting.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_iv449end.Conversation?>()) {
+      return (data != null ? _iv449end.Conversation.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_iehwo93n.Message?>()) {
+      return (data != null ? _iehwo93n.Message.fromJson(data) : null) as T;
     }
     if (t == _isc.getType<_ivfohas9.TutorInvitation?>()) {
       return (data != null ? _ivfohas9.TutorInvitation.fromJson(data) : null)
@@ -183,6 +207,12 @@ class Protocol extends _isc.SerializationManager
     if (t == List<_icjzgz01.LocationPoint>) {
       return (data as List)
               .map((e) => deserialize<_icjzgz01.LocationPoint>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_inibw6re.Message>) {
+      return (data as List)
+              .map((e) => deserialize<_inibw6re.Message>(e))
               .toList()
           as T;
     }
@@ -225,6 +255,8 @@ class Protocol extends _isc.SerializationManager
       _i6nwc3y0.Device => 'Device',
       _idk6x9yc.LocationPoint => 'LocationPoint',
       _izw8z7ou.Greeting => 'Greeting',
+      _iv449end.Conversation => 'Conversation',
+      _iehwo93n.Message => 'Message',
       _ivfohas9.TutorInvitation => 'TutorInvitation',
       _iaih6z3x.TutorRelation => 'TutorRelation',
       _ => null,
@@ -251,6 +283,10 @@ class Protocol extends _isc.SerializationManager
         return 'LocationPoint';
       case _izw8z7ou.Greeting():
         return 'Greeting';
+      case _iv449end.Conversation():
+        return 'Conversation';
+      case _iehwo93n.Message():
+        return 'Message';
       case _ivfohas9.TutorInvitation():
         return 'TutorInvitation';
       case _iaih6z3x.TutorRelation():
@@ -291,6 +327,12 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'Greeting') {
       return deserialize<_izw8z7ou.Greeting>(data['data']);
+    }
+    if (dataClassName == 'Conversation') {
+      return deserialize<_iv449end.Conversation>(data['data']);
+    }
+    if (dataClassName == 'Message') {
+      return deserialize<_iehwo93n.Message>(data['data']);
     }
     if (dataClassName == 'TutorInvitation') {
       return deserialize<_ivfohas9.TutorInvitation>(data['data']);

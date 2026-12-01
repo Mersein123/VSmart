@@ -23,6 +23,7 @@ import '../auth/user_endpoint.dart' as _ilyd3rgd;
 import '../devices/device_endpoint.dart' as _ikyh8f41;
 import '../geolocation/geolocation_endpoint.dart' as _i8nvqik9;
 import '../greetings/greeting_endpoint.dart' as _il624ik7;
+import '../messaging/messaging_endpoint.dart' as _i3ktmf8s;
 import '../tutors/tutor_endpoint.dart' as _ijidgmfb;
 
 class Endpoints extends _is.EndpointDispatch {
@@ -78,6 +79,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'greeting',
+          null,
+        ),
+      'messaging': _i3ktmf8s.MessagingEndpoint()
+        ..initialize(
+          server,
+          'messaging',
           null,
         ),
       'tutor': _ijidgmfb.TutorEndpoint()
@@ -797,6 +804,87 @@ class Endpoints extends _is.EndpointDispatch {
                   (endpoints['greeting'] as _il624ik7.GreetingEndpoint).hello(
                     session,
                     params['name'],
+                  ),
+        ),
+      },
+    );
+    connectors['messaging'] = _is.EndpointConnector(
+      name: 'messaging',
+      endpoint: endpoints['messaging']!,
+      methodConnectors: {
+        'getOrCreateConversation': _is.MethodConnector(
+          name: 'getOrCreateConversation',
+          params: {
+            'tutorId': _is.ParameterDescription(
+              name: 'tutorId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['messaging'] as _i3ktmf8s.MessagingEndpoint)
+                  .getOrCreateConversation(
+                    session,
+                    tutorId: params['tutorId'],
+                  ),
+        ),
+        'sendMessage': _is.MethodConnector(
+          name: 'sendMessage',
+          params: {
+            'conversationId': _is.ParameterDescription(
+              name: 'conversationId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'recipientType': _is.ParameterDescription(
+              name: 'recipientType',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'content': _is.ParameterDescription(
+              name: 'content',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['messaging'] as _i3ktmf8s.MessagingEndpoint)
+                  .sendMessage(
+                    session,
+                    conversationId: params['conversationId'],
+                    recipientType: params['recipientType'],
+                    content: params['content'],
+                  ),
+        ),
+        'getMessages': _is.MethodConnector(
+          name: 'getMessages',
+          params: {
+            'conversationId': _is.ParameterDescription(
+              name: 'conversationId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'limit': _is.ParameterDescription(
+              name: 'limit',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['messaging'] as _i3ktmf8s.MessagingEndpoint)
+                  .getMessages(
+                    session,
+                    conversationId: params['conversationId'],
+                    limit: params['limit'],
                   ),
         ),
       },
