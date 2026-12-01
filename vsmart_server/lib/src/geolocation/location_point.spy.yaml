@@ -1,0 +1,18 @@
+class: LocationPoint
+table: location_point
+fields:
+  userId: int, relation(parent=user)
+  deviceId: int?
+  latitude: double
+  longitude: double
+  accuracy: double?
+  recordedAt: DateTime
+  source: String
+  syncId: String?
+  createdAt: DateTime
+indexes:
+  location_user_recorded_idx:
+    fields: userId, recordedAt
+  location_sync_id_idx:
+    fields: syncId
+    unique: true

@@ -19,6 +19,8 @@ import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
 import 'package:vsmart_client/src/protocol/auth/user.dart' as _iqy2wbek;
 import 'package:vsmart_client/src/protocol/devices/device.dart' as _i3po2aq3;
+import 'package:vsmart_client/src/protocol/geolocation/location_point.dart'
+    as _icjzgz01;
 import 'package:vsmart_client/src/protocol/greetings/greeting.dart'
     as _i9jv0667;
 import 'package:vsmart_client/src/protocol/tutors/tutor_invitation.dart'
@@ -430,6 +432,83 @@ class EndpointDevice extends _isc.EndpointRef {
   );
 }
 
+/// {@category Endpoint}
+class EndpointGeolocation extends _isc.EndpointRef {
+  EndpointGeolocation(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'geolocation';
+
+  _ida.Future<_icjzgz01.LocationPoint> recordLocation({
+    required double latitude,
+    required double longitude,
+    required DateTime recordedAt,
+    double? accuracy,
+    int? deviceId,
+    required String source,
+    String? syncId,
+  }) => caller.callServerEndpoint<_icjzgz01.LocationPoint>(
+    'geolocation',
+    'recordLocation',
+    {
+      'latitude': latitude,
+      'longitude': longitude,
+      'recordedAt': recordedAt,
+      'accuracy': accuracy,
+      'deviceId': deviceId,
+      'source': source,
+      'syncId': syncId,
+    },
+  );
+
+  _ida.Future<List<_icjzgz01.LocationPoint>> getMyLocations({
+    required int limit,
+  }) => caller.callServerEndpoint<List<_icjzgz01.LocationPoint>>(
+    'geolocation',
+    'getMyLocations',
+    {'limit': limit},
+  );
+
+  _ida.Future<_icjzgz01.LocationPoint?> getMyLatestLocation() =>
+      caller.callServerEndpoint<_icjzgz01.LocationPoint?>(
+        'geolocation',
+        'getMyLatestLocation',
+        {},
+      );
+
+  _ida.Future<List<_icjzgz01.LocationPoint>> getTutorLocations({
+    required int userId,
+    required int limit,
+  }) => caller.callServerEndpoint<List<_icjzgz01.LocationPoint>>(
+    'geolocation',
+    'getTutorLocations',
+    {
+      'userId': userId,
+      'limit': limit,
+    },
+  );
+
+  _ida.Future<_icjzgz01.LocationPoint?> getTutorLatestLocation({
+    required int userId,
+  }) => caller.callServerEndpoint<_icjzgz01.LocationPoint?>(
+    'geolocation',
+    'getTutorLatestLocation',
+    {'userId': userId},
+  );
+
+  _ida.Future<void> deleteMyHistory() => caller.callServerEndpoint<void>(
+    'geolocation',
+    'deleteMyHistory',
+    {},
+  );
+
+  _ida.Future<int> purgeExpiredLocations() => caller.callServerEndpoint<int>(
+    'geolocation',
+    'purgeExpiredLocations',
+    {},
+  );
+}
+
 /// This is an example endpoint that returns a greeting message through
 /// its [hello] method.
 /// {@category Endpoint}
@@ -552,6 +631,7 @@ class Client extends _isc.ServerpodClientShared {
     jwtRefresh = EndpointJwtRefresh(this);
     user = EndpointUser(this);
     device = EndpointDevice(this);
+    geolocation = EndpointGeolocation(this);
     greeting = EndpointGreeting(this);
     tutor = EndpointTutor(this);
     modules = Modules(this);
@@ -565,6 +645,8 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointDevice device;
 
+  late final EndpointGeolocation geolocation;
+
   late final EndpointGreeting greeting;
 
   late final EndpointTutor tutor;
@@ -577,6 +659,7 @@ class Client extends _isc.ServerpodClientShared {
     'jwtRefresh': jwtRefresh,
     'user': user,
     'device': device,
+    'geolocation': geolocation,
     'greeting': greeting,
     'tutor': tutor,
   };

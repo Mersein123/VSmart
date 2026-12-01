@@ -20,6 +20,7 @@ import '../auth/email_idp_endpoint.dart' as _iuc1hd5t;
 import '../auth/jwt_refresh_endpoint.dart' as _inwq3ztq;
 import '../auth/user_endpoint.dart' as _ilyd3rgd;
 import '../devices/device_endpoint.dart' as _ikyh8f41;
+import '../geolocation/geolocation_endpoint.dart' as _i8nvqik9;
 import '../greetings/greeting_endpoint.dart' as _il624ik7;
 import '../tutors/tutor_endpoint.dart' as _ijidgmfb;
 
@@ -58,6 +59,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'device',
+          null,
+        ),
+      'geolocation': _i8nvqik9.GeolocationEndpoint()
+        ..initialize(
+          server,
+          'geolocation',
           null,
         ),
       'greeting': _il624ik7.GreetingEndpoint()
@@ -486,6 +493,167 @@ class Endpoints extends _is.EndpointDispatch {
                     batteryLevel: params['batteryLevel'],
                     firmwareVersion: params['firmwareVersion'],
                   ),
+        ),
+      },
+    );
+    connectors['geolocation'] = _is.EndpointConnector(
+      name: 'geolocation',
+      endpoint: endpoints['geolocation']!,
+      methodConnectors: {
+        'recordLocation': _is.MethodConnector(
+          name: 'recordLocation',
+          params: {
+            'latitude': _is.ParameterDescription(
+              name: 'latitude',
+              type: _is.getType<double>(),
+              nullable: false,
+            ),
+            'longitude': _is.ParameterDescription(
+              name: 'longitude',
+              type: _is.getType<double>(),
+              nullable: false,
+            ),
+            'recordedAt': _is.ParameterDescription(
+              name: 'recordedAt',
+              type: _is.getType<DateTime>(),
+              nullable: false,
+            ),
+            'accuracy': _is.ParameterDescription(
+              name: 'accuracy',
+              type: _is.getType<double?>(),
+              nullable: true,
+            ),
+            'deviceId': _is.ParameterDescription(
+              name: 'deviceId',
+              type: _is.getType<int?>(),
+              nullable: true,
+            ),
+            'source': _is.ParameterDescription(
+              name: 'source',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'syncId': _is.ParameterDescription(
+              name: 'syncId',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['geolocation'] as _i8nvqik9.GeolocationEndpoint)
+                      .recordLocation(
+                        session,
+                        latitude: params['latitude'],
+                        longitude: params['longitude'],
+                        recordedAt: params['recordedAt'],
+                        accuracy: params['accuracy'],
+                        deviceId: params['deviceId'],
+                        source: params['source'],
+                        syncId: params['syncId'],
+                      ),
+        ),
+        'getMyLocations': _is.MethodConnector(
+          name: 'getMyLocations',
+          params: {
+            'limit': _is.ParameterDescription(
+              name: 'limit',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['geolocation'] as _i8nvqik9.GeolocationEndpoint)
+                      .getMyLocations(
+                        session,
+                        limit: params['limit'],
+                      ),
+        ),
+        'getMyLatestLocation': _is.MethodConnector(
+          name: 'getMyLatestLocation',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['geolocation'] as _i8nvqik9.GeolocationEndpoint)
+                      .getMyLatestLocation(session),
+        ),
+        'getTutorLocations': _is.MethodConnector(
+          name: 'getTutorLocations',
+          params: {
+            'userId': _is.ParameterDescription(
+              name: 'userId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'limit': _is.ParameterDescription(
+              name: 'limit',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['geolocation'] as _i8nvqik9.GeolocationEndpoint)
+                      .getTutorLocations(
+                        session,
+                        userId: params['userId'],
+                        limit: params['limit'],
+                      ),
+        ),
+        'getTutorLatestLocation': _is.MethodConnector(
+          name: 'getTutorLatestLocation',
+          params: {
+            'userId': _is.ParameterDescription(
+              name: 'userId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['geolocation'] as _i8nvqik9.GeolocationEndpoint)
+                      .getTutorLatestLocation(
+                        session,
+                        userId: params['userId'],
+                      ),
+        ),
+        'deleteMyHistory': _is.MethodConnector(
+          name: 'deleteMyHistory',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['geolocation'] as _i8nvqik9.GeolocationEndpoint)
+                      .deleteMyHistory(session),
+        ),
+        'purgeExpiredLocations': _is.MethodConnector(
+          name: 'purgeExpiredLocations',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['geolocation'] as _i8nvqik9.GeolocationEndpoint)
+                      .purgeExpiredLocations(session),
         ),
       },
     );
