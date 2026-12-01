@@ -1,0 +1,16 @@
+class: Alert
+table: alert
+fields:
+  userId: int, relation(parent=user)
+  deviceId: int?
+  type: String
+  severity: String
+  message: String?
+  status: String
+  createdAt: DateTime
+  resolvedAt: DateTime?
+indexes:
+  alert_user_created_idx:
+    fields: userId, createdAt
+  alert_device_idx:
+    fields: deviceId

@@ -16,6 +16,7 @@ import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
 import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
     as _iais;
 import 'package:vsmart_server/src/generated/protocol.dart' as _i07inxcp;
+import '../alerts/alert_endpoint.dart' as _itgxyvy1;
 import '../auth/email_idp_endpoint.dart' as _iuc1hd5t;
 import '../auth/jwt_refresh_endpoint.dart' as _inwq3ztq;
 import '../auth/user_endpoint.dart' as _ilyd3rgd;
@@ -37,6 +38,12 @@ class Endpoints extends _is.EndpointDispatch {
   @override
   void initializeOwnEndpoints(_is.Server server) {
     var endpoints = <String, _is.Endpoint>{
+      'alert': _itgxyvy1.AlertEndpoint()
+        ..initialize(
+          server,
+          'alert',
+          null,
+        ),
       'emailIdp': _iuc1hd5t.EmailIdpEndpoint()
         ..initialize(
           server,
@@ -80,6 +87,118 @@ class Endpoints extends _is.EndpointDispatch {
           null,
         ),
     };
+    connectors['alert'] = _is.EndpointConnector(
+      name: 'alert',
+      endpoint: endpoints['alert']!,
+      methodConnectors: {
+        'createAlert': _is.MethodConnector(
+          name: 'createAlert',
+          params: {
+            'userId': _is.ParameterDescription(
+              name: 'userId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'deviceId': _is.ParameterDescription(
+              name: 'deviceId',
+              type: _is.getType<int?>(),
+              nullable: true,
+            ),
+            'type': _is.ParameterDescription(
+              name: 'type',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'severity': _is.ParameterDescription(
+              name: 'severity',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'message': _is.ParameterDescription(
+              name: 'message',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['alert'] as _itgxyvy1.AlertEndpoint).createAlert(
+                    session,
+                    userId: params['userId'],
+                    deviceId: params['deviceId'],
+                    type: params['type'],
+                    severity: params['severity'],
+                    message: params['message'],
+                  ),
+        ),
+        'getMyAlerts': _is.MethodConnector(
+          name: 'getMyAlerts',
+          params: {
+            'limit': _is.ParameterDescription(
+              name: 'limit',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['alert'] as _itgxyvy1.AlertEndpoint).getMyAlerts(
+                    session,
+                    limit: params['limit'],
+                  ),
+        ),
+        'getTutorAlerts': _is.MethodConnector(
+          name: 'getTutorAlerts',
+          params: {
+            'userId': _is.ParameterDescription(
+              name: 'userId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'limit': _is.ParameterDescription(
+              name: 'limit',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['alert'] as _itgxyvy1.AlertEndpoint)
+                  .getTutorAlerts(
+                    session,
+                    userId: params['userId'],
+                    limit: params['limit'],
+                  ),
+        ),
+        'resolveAlert': _is.MethodConnector(
+          name: 'resolveAlert',
+          params: {
+            'alertId': _is.ParameterDescription(
+              name: 'alertId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['alert'] as _itgxyvy1.AlertEndpoint).resolveAlert(
+                    session,
+                    alertId: params['alertId'],
+                  ),
+        ),
+      },
+    );
     connectors['emailIdp'] = _is.EndpointConnector(
       name: 'emailIdp',
       endpoint: endpoints['emailIdp']!,

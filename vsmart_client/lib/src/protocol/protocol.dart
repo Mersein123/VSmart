@@ -16,6 +16,7 @@ import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
 import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
     as _iaic;
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
+import 'package:vsmart_client/src/protocol/alerts/alert.dart' as _ihudv8wr;
 import 'package:vsmart_client/src/protocol/devices/device.dart' as _i3po2aq3;
 import 'package:vsmart_client/src/protocol/geolocation/location_point.dart'
     as _icjzgz01;
@@ -23,12 +24,14 @@ import 'package:vsmart_client/src/protocol/tutors/tutor_invitation.dart'
     as _iuuu6v0u;
 import 'package:vsmart_client/src/protocol/tutors/tutor_relation.dart'
     as _in64l36r;
+import 'alerts/alert.dart' as _idr76sms;
 import 'auth/user.dart' as _ihzw26wp;
 import 'devices/device.dart' as _i6nwc3y0;
 import 'geolocation/location_point.dart' as _idk6x9yc;
 import 'greetings/greeting.dart' as _izw8z7ou;
 import 'tutors/tutor_invitation.dart' as _ivfohas9;
 import 'tutors/tutor_relation.dart' as _iaih6z3x;
+export 'alerts/alert.dart';
 export 'auth/user.dart';
 export 'devices/device.dart';
 export 'geolocation/location_point.dart';
@@ -50,18 +53,21 @@ class Protocol extends _isc.SerializationManager
       _isc.ProtocolDeserialization.cached(
         this,
         types: const [
+          _isc.getType<_idr76sms.Alert>,
           _isc.getType<_ihzw26wp.User>,
           _isc.getType<_i6nwc3y0.Device>,
           _isc.getType<_idk6x9yc.LocationPoint>,
           _isc.getType<_izw8z7ou.Greeting>,
           _isc.getType<_ivfohas9.TutorInvitation>,
           _isc.getType<_iaih6z3x.TutorRelation>,
+          _isc.getType<_idr76sms.Alert?>,
           _isc.getType<_ihzw26wp.User?>,
           _isc.getType<_i6nwc3y0.Device?>,
           _isc.getType<_idk6x9yc.LocationPoint?>,
           _isc.getType<_izw8z7ou.Greeting?>,
           _isc.getType<_ivfohas9.TutorInvitation?>,
           _isc.getType<_iaih6z3x.TutorRelation?>,
+          _isc.getType<List<_ihudv8wr.Alert>>,
           _isc.getType<({_i3po2aq3.Device device, String pairingSecret})>,
           _isc.getType<List<_i3po2aq3.Device>>,
           _isc.getType<List<_icjzgz01.LocationPoint>>,
@@ -75,6 +81,7 @@ class Protocol extends _isc.SerializationManager
           _iacc.Protocol.new,
         ],
         classNames: const [
+          'Alert',
           'User',
           'Device',
           'LocationPoint',
@@ -108,6 +115,9 @@ class Protocol extends _isc.SerializationManager
       }
     }
 
+    if (t == _idr76sms.Alert) {
+      return _idr76sms.Alert.fromJson(data) as T;
+    }
     if (t == _ihzw26wp.User) {
       return _ihzw26wp.User.fromJson(data) as T;
     }
@@ -125,6 +135,9 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _iaih6z3x.TutorRelation) {
       return _iaih6z3x.TutorRelation.fromJson(data) as T;
+    }
+    if (t == _isc.getType<_idr76sms.Alert?>()) {
+      return (data != null ? _idr76sms.Alert.fromJson(data) : null) as T;
     }
     if (t == _isc.getType<_ihzw26wp.User?>()) {
       return (data != null ? _ihzw26wp.User.fromJson(data) : null) as T;
@@ -145,6 +158,10 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _isc.getType<_iaih6z3x.TutorRelation?>()) {
       return (data != null ? _iaih6z3x.TutorRelation.fromJson(data) : null)
+          as T;
+    }
+    if (t == List<_ihudv8wr.Alert>) {
+      return (data as List).map((e) => deserialize<_ihudv8wr.Alert>(e)).toList()
           as T;
     }
     if (t ==
@@ -203,6 +220,7 @@ class Protocol extends _isc.SerializationManager
 
   static String? getClassNameForType(Type type) {
     return switch (type) {
+      _idr76sms.Alert => 'Alert',
       _ihzw26wp.User => 'User',
       _i6nwc3y0.Device => 'Device',
       _idk6x9yc.LocationPoint => 'LocationPoint',
@@ -223,6 +241,8 @@ class Protocol extends _isc.SerializationManager
     }
 
     switch (data) {
+      case _idr76sms.Alert():
+        return 'Alert';
       case _ihzw26wp.User():
         return 'User';
       case _i6nwc3y0.Device():
@@ -256,6 +276,9 @@ class Protocol extends _isc.SerializationManager
     var dataClassName = data['className'];
     if (dataClassName is! String) {
       return super.deserializeByClassName(data);
+    }
+    if (dataClassName == 'Alert') {
+      return deserialize<_idr76sms.Alert>(data['data']);
     }
     if (dataClassName == 'User') {
       return deserialize<_ihzw26wp.User>(data['data']);

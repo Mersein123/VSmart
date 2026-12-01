@@ -17,6 +17,7 @@ import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
 import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
     as _iaic;
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
+import 'package:vsmart_client/src/protocol/alerts/alert.dart' as _ihudv8wr;
 import 'package:vsmart_client/src/protocol/auth/user.dart' as _iqy2wbek;
 import 'package:vsmart_client/src/protocol/devices/device.dart' as _i3po2aq3;
 import 'package:vsmart_client/src/protocol/geolocation/location_point.dart'
@@ -28,6 +29,58 @@ import 'package:vsmart_client/src/protocol/tutors/tutor_invitation.dart'
 import 'package:vsmart_client/src/protocol/tutors/tutor_relation.dart'
     as _in64l36r;
 import 'protocol.dart' as _il2as5qe;
+
+/// {@category Endpoint}
+class EndpointAlert extends _isc.EndpointRef {
+  EndpointAlert(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'alert';
+
+  _ida.Future<_ihudv8wr.Alert?> createAlert({
+    required int userId,
+    int? deviceId,
+    required String type,
+    required String severity,
+    String? message,
+  }) => caller.callServerEndpoint<_ihudv8wr.Alert?>(
+    'alert',
+    'createAlert',
+    {
+      'userId': userId,
+      'deviceId': deviceId,
+      'type': type,
+      'severity': severity,
+      'message': message,
+    },
+  );
+
+  _ida.Future<List<_ihudv8wr.Alert>> getMyAlerts({required int limit}) =>
+      caller.callServerEndpoint<List<_ihudv8wr.Alert>>(
+        'alert',
+        'getMyAlerts',
+        {'limit': limit},
+      );
+
+  _ida.Future<List<_ihudv8wr.Alert>> getTutorAlerts({
+    required int userId,
+    required int limit,
+  }) => caller.callServerEndpoint<List<_ihudv8wr.Alert>>(
+    'alert',
+    'getTutorAlerts',
+    {
+      'userId': userId,
+      'limit': limit,
+    },
+  );
+
+  _ida.Future<_ihudv8wr.Alert> resolveAlert({required int alertId}) =>
+      caller.callServerEndpoint<_ihudv8wr.Alert>(
+        'alert',
+        'resolveAlert',
+        {'alertId': alertId},
+      );
+}
 
 /// By extending [EmailOtpIdpBaseEndpoint], the email identity provider
 /// endpoints, including the passwordless sign-in with one-time passwords, are
@@ -627,6 +680,7 @@ class Client extends _isc.ServerpodClientShared {
              disconnectStreamsOnLostInternetConnection,
          httpClientOverride: httpClientOverride,
        ) {
+    alert = EndpointAlert(this);
     emailIdp = EndpointEmailIdp(this);
     jwtRefresh = EndpointJwtRefresh(this);
     user = EndpointUser(this);
@@ -636,6 +690,8 @@ class Client extends _isc.ServerpodClientShared {
     tutor = EndpointTutor(this);
     modules = Modules(this);
   }
+
+  late final EndpointAlert alert;
 
   late final EndpointEmailIdp emailIdp;
 
@@ -655,6 +711,7 @@ class Client extends _isc.ServerpodClientShared {
 
   @override
   Map<String, _isc.EndpointRef> get endpointRefLookup => {
+    'alert': alert,
     'emailIdp': emailIdp,
     'jwtRefresh': jwtRefresh,
     'user': user,
