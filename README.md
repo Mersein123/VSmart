@@ -180,3 +180,13 @@ dart format .
 dart test test/integration
 git diff --check
 ```
+## Technologies
+
+- Dart 3
+- Serverpod 4.1.2
+- PostgreSQL embarqué Serverpod
+- Serverpod Auth IDP
+- Application Flutter
+- Git
+
+Docker n'est pas utilisé par ce projet.
