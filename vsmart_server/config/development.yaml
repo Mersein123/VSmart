@@ -46,6 +46,10 @@ sessionLogs:
   consoleEnabled: true
   consoleLogFormat: text # Defaults to "json", options are "text" or "json"
 
+authentication:
+  authEmailEnabled: true
+  authGoogleEnabled: false
+  authAppleEnabled: false
 #futureCall:
 #  enabled: true # Defaults to true, set to false to disable scheduling and running future calls
 #  executionEnabled: true # Defaults to true

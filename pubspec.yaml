@@ -1,0 +1,11 @@
+
+name: vsmart_workspace
+publish_to: none
+
+environment:
+  sdk: ^3.6.0
+
+workspace:
+  - vsmart_server
+  - vsmart_client
+  - vsmart_flutter

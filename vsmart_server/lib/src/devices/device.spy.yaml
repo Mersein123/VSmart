@@ -1,0 +1,29 @@
+class: Device
+table: device
+fields:
+  ### Identifiant matériel stable (MAC address ou numéro de série)
+  hardwareId: String
+  ### Nom convivial donné par l'utilisateur
+  displayName: String
+  ### Propriétaire du boîtier (relation vers User)
+  ownerId: int, relation(parent=user)
+  ### Secret d'appairage (hash), pour empêcher un appairage non autorisé
+  pairingSecretHash: String
+  ### Version du firmware actuellement installée
+  firmwareVersion: String?
+  ### Dernier niveau de batterie connu (0-100)
+  batteryLevel: int?
+  ### Dernière date où le boîtier a été vu en ligne
+  lastSeenAt: DateTime?
+  ### État : 'online', 'offline', 'pairing'
+  status: String
+  ### Date de création
+  createdAt: DateTime
+  ### Date de dernière modification
+  updatedAt: DateTime?
+indexes:
+  hardware_id_unique_idx:
+    fields: hardwareId
+    unique: true
+  owner_id_idx:
+    fields: ownerId
