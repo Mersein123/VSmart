@@ -17,20 +17,7 @@ class _SignInScreenState extends State<SignInScreen> {
   @override
   void initState() {
     super.initState();
-    client.auth.authInfoListenable.addListener(_updateSignedInState);
-    _isSignedIn = client.auth.isAuthenticated;
-  }
-
-  @override
-  void dispose() {
-    client.auth.authInfoListenable.removeListener(_updateSignedInState);
-    super.dispose();
-  }
-
-  void _updateSignedInState() {
-    setState(() {
-      _isSignedIn = client.auth.isAuthenticated;
-    });
+    _isSignedIn = client.authSessionManager.isAuthenticated;
   }
 
   @override
@@ -43,6 +30,7 @@ class _SignInScreenState extends State<SignInScreen> {
             child: SignInWidget(
               client: client,
               onAuthenticated: () {
+                setState(() => _isSignedIn = true);
                 context.showSnackBar(
                   message: 'User authenticated.',
                   backgroundColor: colors.primaryContainer,
