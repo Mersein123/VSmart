@@ -1,0 +1,21 @@
+# Checklist finale de securite
+
+- [x] Audit initial auth/devices realise.
+- [x] Heartbeat protege par proprietaire ou secret d'appairage.
+- [x] Modules tutors, geolocation, alerts, messaging, media et admin implementes.
+- [x] Relations tutorales actives verifiees.
+- [x] Permissions granularite par relation implementees.
+- [x] Revue des positions par relation active avec canViewLocation.
+- [x] Anti-spam des alertes de 60 secondes implemente.
+- [x] Destinataires AI/user separes.
+- [x] Messages AI exclus des lectures utilisateur/tuteur.
+- [x] Metadonnees medias sans fichier relationnel binaire.
+- [x] Endpoints admin proteges par le role.
+- [x] Tests d'integration du backend executés.
+- [x] Migrations generees et appliquees.
+- [ ] Rate limiting operationnel.
+- [ ] MFA pour comptes administrateurs.
+- [ ] Sauvegarde chiffreé automatisee.
+- [ ] Test de restauration periodicisé.
+- [ ] Rotation/revocation des secrets IoT operationnelles.
+- [ ] Choix utilisateur final de retention GPS.
