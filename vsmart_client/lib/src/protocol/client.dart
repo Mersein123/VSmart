@@ -24,6 +24,7 @@ import 'package:vsmart_client/src/protocol/geolocation/location_point.dart'
     as _icjzgz01;
 import 'package:vsmart_client/src/protocol/greetings/greeting.dart'
     as _i9jv0667;
+import 'package:vsmart_client/src/protocol/media/media_asset.dart' as _imlovd35;
 import 'package:vsmart_client/src/protocol/messaging/conversation.dart'
     as _i9blozdh;
 import 'package:vsmart_client/src/protocol/messaging/message.dart' as _inibw6re;
@@ -584,6 +585,52 @@ class EndpointGreeting extends _isc.EndpointRef {
 }
 
 /// {@category Endpoint}
+class EndpointMedia extends _isc.EndpointRef {
+  EndpointMedia(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'media';
+
+  _ida.Future<_imlovd35.MediaAsset> registerMetadata({
+    required String kind,
+    required String mimeType,
+    required String objectKey,
+    required int sizeBytes,
+  }) => caller.callServerEndpoint<_imlovd35.MediaAsset>(
+    'media',
+    'registerMetadata',
+    {
+      'kind': kind,
+      'mimeType': mimeType,
+      'objectKey': objectKey,
+      'sizeBytes': sizeBytes,
+    },
+  );
+
+  _ida.Future<List<_imlovd35.MediaAsset>> getMyMedia() =>
+      caller.callServerEndpoint<List<_imlovd35.MediaAsset>>(
+        'media',
+        'getMyMedia',
+        {},
+      );
+
+  _ida.Future<List<_imlovd35.MediaAsset>> getTutorMedia({
+    required int ownerId,
+  }) => caller.callServerEndpoint<List<_imlovd35.MediaAsset>>(
+    'media',
+    'getTutorMedia',
+    {'ownerId': ownerId},
+  );
+
+  _ida.Future<void> deleteMedia({required int mediaId}) =>
+      caller.callServerEndpoint<void>(
+        'media',
+        'deleteMedia',
+        {'mediaId': mediaId},
+      );
+}
+
+/// {@category Endpoint}
 class EndpointMessaging extends _isc.EndpointRef {
   EndpointMessaging(_isc.EndpointCaller caller) : super(caller);
 
@@ -732,6 +779,7 @@ class Client extends _isc.ServerpodClientShared {
     device = EndpointDevice(this);
     geolocation = EndpointGeolocation(this);
     greeting = EndpointGreeting(this);
+    media = EndpointMedia(this);
     messaging = EndpointMessaging(this);
     tutor = EndpointTutor(this);
     modules = Modules(this);
@@ -751,6 +799,8 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointGreeting greeting;
 
+  late final EndpointMedia media;
+
   late final EndpointMessaging messaging;
 
   late final EndpointTutor tutor;
@@ -766,6 +816,7 @@ class Client extends _isc.ServerpodClientShared {
     'device': device,
     'geolocation': geolocation,
     'greeting': greeting,
+    'media': media,
     'messaging': messaging,
     'tutor': tutor,
   };

@@ -21,6 +21,8 @@ import 'package:vsmart_server/src/generated/alerts/alert.dart' as _ibwbyhyb;
 import 'package:vsmart_server/src/generated/devices/device.dart' as _iaw55c2m;
 import 'package:vsmart_server/src/generated/geolocation/location_point.dart'
     as _i3dmkeij;
+import 'package:vsmart_server/src/generated/media/media_asset.dart'
+    as _i5wkn6ee;
 import 'package:vsmart_server/src/generated/messaging/message.dart'
     as _i41p5ieo;
 import 'package:vsmart_server/src/generated/tutors/tutor_invitation.dart'
@@ -32,6 +34,7 @@ import 'auth/user.dart' as _ihzw26wp;
 import 'devices/device.dart' as _i6nwc3y0;
 import 'geolocation/location_point.dart' as _idk6x9yc;
 import 'greetings/greeting.dart' as _izw8z7ou;
+import 'media/media_asset.dart' as _ijjfwapm;
 import 'messaging/conversation.dart' as _iv449end;
 import 'messaging/message.dart' as _iehwo93n;
 import 'tutors/tutor_invitation.dart' as _ivfohas9;
@@ -41,6 +44,7 @@ export 'auth/user.dart';
 export 'devices/device.dart';
 export 'geolocation/location_point.dart';
 export 'greetings/greeting.dart';
+export 'media/media_asset.dart';
 export 'messaging/conversation.dart';
 export 'messaging/message.dart';
 export 'tutors/tutor_invitation.dart';
@@ -64,6 +68,7 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_i6nwc3y0.Device>,
           _is.getType<_idk6x9yc.LocationPoint>,
           _is.getType<_izw8z7ou.Greeting>,
+          _is.getType<_ijjfwapm.MediaAsset>,
           _is.getType<_iv449end.Conversation>,
           _is.getType<_iehwo93n.Message>,
           _is.getType<_ivfohas9.TutorInvitation>,
@@ -73,6 +78,7 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_i6nwc3y0.Device?>,
           _is.getType<_idk6x9yc.LocationPoint?>,
           _is.getType<_izw8z7ou.Greeting?>,
+          _is.getType<_ijjfwapm.MediaAsset?>,
           _is.getType<_iv449end.Conversation?>,
           _is.getType<_iehwo93n.Message?>,
           _is.getType<_ivfohas9.TutorInvitation?>,
@@ -81,6 +87,7 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<({_iaw55c2m.Device device, String pairingSecret})>,
           _is.getType<List<_iaw55c2m.Device>>,
           _is.getType<List<_i3dmkeij.LocationPoint>>,
+          _is.getType<List<_i5wkn6ee.MediaAsset>>,
           _is.getType<List<_i41p5ieo.Message>>,
           _is.getType<
             ({_i64xffof.TutorInvitation invitation, String invitationToken})
@@ -98,6 +105,7 @@ class Protocol extends _is.DatabaseSerializationManager
           'Device',
           'LocationPoint',
           'Greeting',
+          'MediaAsset',
           'Conversation',
           'Message',
           'TutorInvitation',
@@ -529,6 +537,108 @@ class Protocol extends _is.DatabaseSerializationManager
             _isp.IndexElementDefinition(
               type: _isp.IndexElementDefinitionType.column,
               definition: 'syncId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _isp.TableDefinition(
+      name: 'media_asset',
+      dartName: 'MediaAsset',
+      schema: 'public',
+      module: 'vsmart',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'ownerId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'kind',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'mimeType',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'objectKey',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'sizeBytes',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'expiresAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: true,
+          dartType: 'DateTime?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'createdAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+      ],
+      foreignKeys: [
+        _isp.ForeignKeyDefinition(
+          constraintName: 'media_asset_fk_0',
+          columns: ['ownerId'],
+          referenceTable: 'user',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.noAction,
+          matchType: null,
+        ),
+      ],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'media_owner_created_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'ownerId',
+            ),
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'createdAt',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+        _isp.IndexDefinition(
+          indexName: 'media_object_key_idx',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'objectKey',
             ),
           ],
           type: 'btree',
@@ -996,6 +1106,9 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _izw8z7ou.Greeting) {
       return _izw8z7ou.Greeting.fromJson(data) as T;
     }
+    if (t == _ijjfwapm.MediaAsset) {
+      return _ijjfwapm.MediaAsset.fromJson(data) as T;
+    }
     if (t == _iv449end.Conversation) {
       return _iv449end.Conversation.fromJson(data) as T;
     }
@@ -1023,6 +1136,9 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (t == _is.getType<_izw8z7ou.Greeting?>()) {
       return (data != null ? _izw8z7ou.Greeting.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_ijjfwapm.MediaAsset?>()) {
+      return (data != null ? _ijjfwapm.MediaAsset.fromJson(data) : null) as T;
     }
     if (t == _is.getType<_iv449end.Conversation?>()) {
       return (data != null ? _iv449end.Conversation.fromJson(data) : null) as T;
@@ -1060,6 +1176,12 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == List<_i3dmkeij.LocationPoint>) {
       return (data as List)
               .map((e) => deserialize<_i3dmkeij.LocationPoint>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_i5wkn6ee.MediaAsset>) {
+      return (data as List)
+              .map((e) => deserialize<_i5wkn6ee.MediaAsset>(e))
               .toList()
           as T;
     }
@@ -1108,6 +1230,7 @@ class Protocol extends _is.DatabaseSerializationManager
       _i6nwc3y0.Device => 'Device',
       _idk6x9yc.LocationPoint => 'LocationPoint',
       _izw8z7ou.Greeting => 'Greeting',
+      _ijjfwapm.MediaAsset => 'MediaAsset',
       _iv449end.Conversation => 'Conversation',
       _iehwo93n.Message => 'Message',
       _ivfohas9.TutorInvitation => 'TutorInvitation',
@@ -1136,6 +1259,8 @@ class Protocol extends _is.DatabaseSerializationManager
         return 'LocationPoint';
       case _izw8z7ou.Greeting():
         return 'Greeting';
+      case _ijjfwapm.MediaAsset():
+        return 'MediaAsset';
       case _iv449end.Conversation():
         return 'Conversation';
       case _iehwo93n.Message():
@@ -1184,6 +1309,9 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (dataClassName == 'Greeting') {
       return deserialize<_izw8z7ou.Greeting>(data['data']);
+    }
+    if (dataClassName == 'MediaAsset') {
+      return deserialize<_ijjfwapm.MediaAsset>(data['data']);
     }
     if (dataClassName == 'Conversation') {
       return deserialize<_iv449end.Conversation>(data['data']);
@@ -1252,6 +1380,8 @@ class Protocol extends _is.DatabaseSerializationManager
         return _i6nwc3y0.Device.t;
       case _idk6x9yc.LocationPoint:
         return _idk6x9yc.LocationPoint.t;
+      case _ijjfwapm.MediaAsset:
+        return _ijjfwapm.MediaAsset.t;
       case _iv449end.Conversation:
         return _iv449end.Conversation.t;
       case _iehwo93n.Message:

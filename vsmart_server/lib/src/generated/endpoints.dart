@@ -23,6 +23,7 @@ import '../auth/user_endpoint.dart' as _ilyd3rgd;
 import '../devices/device_endpoint.dart' as _ikyh8f41;
 import '../geolocation/geolocation_endpoint.dart' as _i8nvqik9;
 import '../greetings/greeting_endpoint.dart' as _il624ik7;
+import '../media/media_endpoint.dart' as _i9ppd1x8;
 import '../messaging/messaging_endpoint.dart' as _i3ktmf8s;
 import '../tutors/tutor_endpoint.dart' as _ijidgmfb;
 
@@ -79,6 +80,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'greeting',
+          null,
+        ),
+      'media': _i9ppd1x8.MediaEndpoint()
+        ..initialize(
+          server,
+          'media',
           null,
         ),
       'messaging': _i3ktmf8s.MessagingEndpoint()
@@ -804,6 +811,97 @@ class Endpoints extends _is.EndpointDispatch {
                   (endpoints['greeting'] as _il624ik7.GreetingEndpoint).hello(
                     session,
                     params['name'],
+                  ),
+        ),
+      },
+    );
+    connectors['media'] = _is.EndpointConnector(
+      name: 'media',
+      endpoint: endpoints['media']!,
+      methodConnectors: {
+        'registerMetadata': _is.MethodConnector(
+          name: 'registerMetadata',
+          params: {
+            'kind': _is.ParameterDescription(
+              name: 'kind',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'mimeType': _is.ParameterDescription(
+              name: 'mimeType',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'objectKey': _is.ParameterDescription(
+              name: 'objectKey',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'sizeBytes': _is.ParameterDescription(
+              name: 'sizeBytes',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['media'] as _i9ppd1x8.MediaEndpoint)
+                  .registerMetadata(
+                    session,
+                    kind: params['kind'],
+                    mimeType: params['mimeType'],
+                    objectKey: params['objectKey'],
+                    sizeBytes: params['sizeBytes'],
+                  ),
+        ),
+        'getMyMedia': _is.MethodConnector(
+          name: 'getMyMedia',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['media'] as _i9ppd1x8.MediaEndpoint)
+                  .getMyMedia(session),
+        ),
+        'getTutorMedia': _is.MethodConnector(
+          name: 'getTutorMedia',
+          params: {
+            'ownerId': _is.ParameterDescription(
+              name: 'ownerId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['media'] as _i9ppd1x8.MediaEndpoint).getTutorMedia(
+                    session,
+                    ownerId: params['ownerId'],
+                  ),
+        ),
+        'deleteMedia': _is.MethodConnector(
+          name: 'deleteMedia',
+          params: {
+            'mediaId': _is.ParameterDescription(
+              name: 'mediaId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['media'] as _i9ppd1x8.MediaEndpoint).deleteMedia(
+                    session,
+                    mediaId: params['mediaId'],
                   ),
         ),
       },

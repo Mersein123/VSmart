@@ -1,0 +1,16 @@
+class: MediaAsset
+table: media_asset
+fields:
+  ownerId: int, relation(parent=user)
+  kind: String
+  mimeType: String
+  objectKey: String
+  sizeBytes: int
+  expiresAt: DateTime?
+  createdAt: DateTime
+indexes:
+  media_owner_created_idx:
+    fields: ownerId, createdAt
+  media_object_key_idx:
+    fields: objectKey
+    unique: true

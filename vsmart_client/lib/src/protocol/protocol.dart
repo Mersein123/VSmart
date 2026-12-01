@@ -20,6 +20,7 @@ import 'package:vsmart_client/src/protocol/alerts/alert.dart' as _ihudv8wr;
 import 'package:vsmart_client/src/protocol/devices/device.dart' as _i3po2aq3;
 import 'package:vsmart_client/src/protocol/geolocation/location_point.dart'
     as _icjzgz01;
+import 'package:vsmart_client/src/protocol/media/media_asset.dart' as _imlovd35;
 import 'package:vsmart_client/src/protocol/messaging/message.dart' as _inibw6re;
 import 'package:vsmart_client/src/protocol/tutors/tutor_invitation.dart'
     as _iuuu6v0u;
@@ -30,6 +31,7 @@ import 'auth/user.dart' as _ihzw26wp;
 import 'devices/device.dart' as _i6nwc3y0;
 import 'geolocation/location_point.dart' as _idk6x9yc;
 import 'greetings/greeting.dart' as _izw8z7ou;
+import 'media/media_asset.dart' as _ijjfwapm;
 import 'messaging/conversation.dart' as _iv449end;
 import 'messaging/message.dart' as _iehwo93n;
 import 'tutors/tutor_invitation.dart' as _ivfohas9;
@@ -39,6 +41,7 @@ export 'auth/user.dart';
 export 'devices/device.dart';
 export 'geolocation/location_point.dart';
 export 'greetings/greeting.dart';
+export 'media/media_asset.dart';
 export 'messaging/conversation.dart';
 export 'messaging/message.dart';
 export 'tutors/tutor_invitation.dart';
@@ -63,6 +66,7 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_i6nwc3y0.Device>,
           _isc.getType<_idk6x9yc.LocationPoint>,
           _isc.getType<_izw8z7ou.Greeting>,
+          _isc.getType<_ijjfwapm.MediaAsset>,
           _isc.getType<_iv449end.Conversation>,
           _isc.getType<_iehwo93n.Message>,
           _isc.getType<_ivfohas9.TutorInvitation>,
@@ -72,6 +76,7 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_i6nwc3y0.Device?>,
           _isc.getType<_idk6x9yc.LocationPoint?>,
           _isc.getType<_izw8z7ou.Greeting?>,
+          _isc.getType<_ijjfwapm.MediaAsset?>,
           _isc.getType<_iv449end.Conversation?>,
           _isc.getType<_iehwo93n.Message?>,
           _isc.getType<_ivfohas9.TutorInvitation?>,
@@ -80,6 +85,7 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<({_i3po2aq3.Device device, String pairingSecret})>,
           _isc.getType<List<_i3po2aq3.Device>>,
           _isc.getType<List<_icjzgz01.LocationPoint>>,
+          _isc.getType<List<_imlovd35.MediaAsset>>,
           _isc.getType<List<_inibw6re.Message>>,
           _isc.getType<
             ({_iuuu6v0u.TutorInvitation invitation, String invitationToken})
@@ -96,6 +102,7 @@ class Protocol extends _isc.SerializationManager
           'Device',
           'LocationPoint',
           'Greeting',
+          'MediaAsset',
           'Conversation',
           'Message',
           'TutorInvitation',
@@ -142,6 +149,9 @@ class Protocol extends _isc.SerializationManager
     if (t == _izw8z7ou.Greeting) {
       return _izw8z7ou.Greeting.fromJson(data) as T;
     }
+    if (t == _ijjfwapm.MediaAsset) {
+      return _ijjfwapm.MediaAsset.fromJson(data) as T;
+    }
     if (t == _iv449end.Conversation) {
       return _iv449end.Conversation.fromJson(data) as T;
     }
@@ -169,6 +179,9 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _isc.getType<_izw8z7ou.Greeting?>()) {
       return (data != null ? _izw8z7ou.Greeting.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_ijjfwapm.MediaAsset?>()) {
+      return (data != null ? _ijjfwapm.MediaAsset.fromJson(data) : null) as T;
     }
     if (t == _isc.getType<_iv449end.Conversation?>()) {
       return (data != null ? _iv449end.Conversation.fromJson(data) : null) as T;
@@ -207,6 +220,12 @@ class Protocol extends _isc.SerializationManager
     if (t == List<_icjzgz01.LocationPoint>) {
       return (data as List)
               .map((e) => deserialize<_icjzgz01.LocationPoint>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_imlovd35.MediaAsset>) {
+      return (data as List)
+              .map((e) => deserialize<_imlovd35.MediaAsset>(e))
               .toList()
           as T;
     }
@@ -255,6 +274,7 @@ class Protocol extends _isc.SerializationManager
       _i6nwc3y0.Device => 'Device',
       _idk6x9yc.LocationPoint => 'LocationPoint',
       _izw8z7ou.Greeting => 'Greeting',
+      _ijjfwapm.MediaAsset => 'MediaAsset',
       _iv449end.Conversation => 'Conversation',
       _iehwo93n.Message => 'Message',
       _ivfohas9.TutorInvitation => 'TutorInvitation',
@@ -283,6 +303,8 @@ class Protocol extends _isc.SerializationManager
         return 'LocationPoint';
       case _izw8z7ou.Greeting():
         return 'Greeting';
+      case _ijjfwapm.MediaAsset():
+        return 'MediaAsset';
       case _iv449end.Conversation():
         return 'Conversation';
       case _iehwo93n.Message():
@@ -327,6 +349,9 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'Greeting') {
       return deserialize<_izw8z7ou.Greeting>(data['data']);
+    }
+    if (dataClassName == 'MediaAsset') {
+      return deserialize<_ijjfwapm.MediaAsset>(data['data']);
     }
     if (dataClassName == 'Conversation') {
       return deserialize<_iv449end.Conversation>(data['data']);
